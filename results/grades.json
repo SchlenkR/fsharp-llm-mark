@@ -213,7 +213,7 @@
     "part": "knowledge",
     "points": 4,
     "criterion": "Mutable state",
-    "reason": "Each entry is first turned into a Result and then recorded, which reads well. merged and conflicts are mutable, although a fold or two list functions would be enough."
+    "reason": "Each entry is first turned into a Result and then recorded, which is easy to read. merged and conflicts are mutable, although a fold or two list functions would be enough."
   },
   {
     "task": "27-core-merge",
@@ -237,7 +237,7 @@
     "part": "practice",
     "points": 4,
     "criterion": "Decomposition",
-    "reason": "First comes one Result per name, then conflicts and nodes are collected with List.collect and List.choose, which reads well. But the rules for an entry are deep inside the lambda instead of in a function of their own."
+    "reason": "First comes one Result per name, then conflicts and nodes are collected with List.collect and List.choose, which is easy to read. But the rules for an entry are deep inside the lambda instead of in a function of their own."
   },
   {
     "task": "27-core-merge",
@@ -269,7 +269,7 @@
     "part": "practice",
     "points": 2,
     "criterion": "Clarity",
-    "reason": "The code contains comments that think out loud and a conf' that is calculated and then discarded with ignore. In addition, the block for adding a node appears three times."
+    "reason": "The code contains comments with intermediate considerations and a conf' that is calculated and then discarded with ignore. In addition, the block for adding a node appears three times."
   },
   {
     "task": "27-core-merge",
@@ -493,7 +493,7 @@
     "part": "practice",
     "points": 2,
     "criterion": "Appropriate complexity",
-    "reason": "pending, running and inputEnded form a handwritten state machine whose steps you have to follow in your head. A loop with yield in a seq { } block would be enough."
+    "reason": "pending, running and inputEnded form a handwritten state machine whose steps are hard to follow. A loop with yield in a seq { } block would be enough."
   },
   {
     "task": "30-core-visits",
@@ -501,7 +501,7 @@
     "part": "knowledge",
     "points": 2,
     "criterion": "Clarity",
-    "reason": "The loop is cleanly structured. At the end, the open visits are converted and discarded, and then an empty loop follows. Neither makes sense."
+    "reason": "The loop is cleanly structured. At the end, the open visits are converted and discarded, and then an empty loop follows. Neither has any effect."
   },
   {
     "task": "30-core-visits",
@@ -685,7 +685,7 @@
     "part": "practice",
     "points": 4,
     "criterion": "Appropriate complexity",
-    "reason": "GetOrAdd decides without a separate lock who loads, and starting is separated from waiting. The class Attempt only wraps a TaskCompletionSource and adds hardly anything."
+    "reason": "GetOrAdd decides without a separate lock who loads, and starting is separated from waiting. The class Attempt only wraps a TaskCompletionSource and has little benefit."
   },
   {
     "task": "32-core-loader",
@@ -1029,7 +1029,7 @@
     "part": "knowledge",
     "points": 3,
     "criterion": "Decomposition",
-    "reason": "Reading, checking and collecting are all in one function, with try and two match expressions inside the recursive loop. Readers have to dig through the nesting to find out which rule currently applies."
+    "reason": "Reading, checking and collecting are all in one function, with try and two match expressions inside the recursive loop. The nesting makes it hard to see which rule currently applies."
   },
   {
     "task": "35-lib-stations",
@@ -2117,7 +2117,7 @@
     "part": "knowledge",
     "points": 3,
     "criterion": "Appropriate complexity",
-    "reason": "Reading an amount relies on indices, two loops and three mutable values. convert drags four parameters through a recursion where filter, distinct and map are enough."
+    "reason": "Reading an amount relies on indices, two loops and three mutable values. convert passes four parameters through a recursion where filter, distinct and map are enough."
   },
   {
     "task": "47-design-expenses",

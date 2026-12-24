@@ -27,7 +27,7 @@ Size matters. A three-line function needs no types of its own, and nobody loses 
 
 ## Criteria for the structure of the code
 
-They apply to all tasks and matter most in the discipline "Designing programs", where the LLM chooses types and structure itself.
+They apply to all tasks and matter most in the discipline "Program design", where the LLM chooses types and structure itself.
 
 | Criterion | Question for the grader | Typical violation |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Local mutation is fine when it stays inside the function and the task gives a re
 
 ### Complicated and complex
 
-The disciplines "Building computation expressions" and "Designing programs" look at different difficulties.
+The disciplines "Computation expressions" and "Program design" look at different difficulties.
 
 - A computation expression is **complicated**: few parts, each hard to understand. The compiler turns every line of the block into a method call, and the types of these methods have to fit together. The grader asks whether the builder has exactly the methods it needs, whether evaluation happens when it should, and whether the plain functions can be told apart from the builder.
 - A small program is **complex**: each part is trivial, the interplay is what matters. A problem brings its own, essential complexity. Everything the solution adds to it is accidental. The grader asks how much was added.
