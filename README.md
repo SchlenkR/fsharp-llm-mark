@@ -81,7 +81,7 @@ At the end, the command prints the call that shows the report. `--cases 27,37` l
 
 `--max-tokens` limits each reply of the LLM. In Practice, a task also ends after 2,000,000 tokens in total.
 
-The published answers were generated on 22 and 23 December 2026 with temperature 0, `--effort low` and `--max-tokens 393216`. Without these options, the server decides about the effort and a reply is limited to 65,536 tokens. [RAgents](https://www.npmjs.com/package/@schlenkr/ragents) 0.1.94 sends the requests and runs the tools the LLM calls.
+The published answers were generated on 22 and 23 December 2026 with temperature 0, `--effort low` and `--max-tokens 393216`. Without these options, the server decides about the effort and a reply is limited to 65,536 tokens. [RAgents](https://www.npmjs.com/package/@schlenkr/ragents) 0.1.94 sends the requests and runs the tools the LLM calls. The `overrides` in `package.json` replace some of its dependencies with versions without known vulnerabilities.
 
 ## Limits
 
