@@ -1,0 +1,2306 @@
+[
+  {
+    "task": "25-app-sheet",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Mutable state",
+    "reason": "run changes the sheet as a mutable in the middle of a List.map, which hides the order of the effects. List.mapFold would pass the sheet explicitly from one command to the next. The search for cycles also modifies a set."
+  },
+  {
+    "task": "25-app-sheet",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "The code is divided up well. But the search and the evaluation pass visited cells and intermediate values through every fold as pairs. There are also null checks, and a loop with mutable variables only looks for digits."
+  },
+  {
+    "task": "25-app-sheet",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "run reads the line, makes the decisions and builds the reply in one nested loop. createsCycle goes through the terms in the same way in two places, and there are two almost identical functions for reading numbers."
+  },
+  {
+    "task": "25-app-sheet",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 5,
+    "criterion": null,
+    "reason": "Term and Content name all cases, and the sheet is an immutable Map. Reading, cycle search and evaluation are small functions, and execute only connects them."
+  },
+  {
+    "task": "25-app-sheet",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Mutable state",
+    "reason": "The sheet is a Dictionary that handleLine modifies on every call. Numbers and formulas are also read with loops and ok flags where a few list functions would be enough."
+  },
+  {
+    "task": "25-app-sheet",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Mutable state",
+    "reason": "The sheet is an array that run changes with every command, and cells are bare indexes. There are also mutable loops for digits and sums, and two almost identical functions for reading numbers."
+  },
+  {
+    "task": "25-app-sheet",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Checked by the compiler",
+    "reason": "Formula stores only cells, and the type has no place for the numbers in a formula. In addition, parseFormula works with pairs of bool and Option instead of naming the terms in a union type."
+  },
+  {
+    "task": "25-app-sheet",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Clarity",
+    "reason": "A number in a formula is read with its sign and then checked for a minus. value silently returns 0 for a reference to the cell itself, and parseFormula nests four cases in one fold."
+  },
+  {
+    "task": "25-app-sheet",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "There are two almost identical functions for reading numbers with and without a sign. Empty parts and double spaces are checked in advance, although the patterns that follow already reject them."
+  },
+  {
+    "task": "25-app-sheet",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "run splits lines, executes commands and controls the loop all at once, and the recursive call appears six times. visited in evalCell is never used, and the check for spaces is unnecessary."
+  },
+  {
+    "task": "25-app-sheet",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Mutable state",
+    "reason": "Small functions read, check and calculate, and the sheet is an immutable Map. Only parseUInt adds up digits with mutable, and it checks for an overflow in a way that can never detect one in an int."
+  },
+  {
+    "task": "25-app-sheet",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "parseSigned and parseUnsigned are almost identical. The cycle search repeatedly takes the smallest cell from a set and merges sets, where a short recursion over the references would be enough."
+  },
+  {
+    "task": "26-app-warehouse",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Decomposition",
+    "reason": "Almost the whole program is one loop of about 100 lines: parsing, rules, history, replies. The field Free is stored as well, although it follows from the stock and the reservations."
+  },
+  {
+    "task": "26-app-warehouse",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "Small helpers and the saved previous state keep the program short. But Reserved stores totals that are already contained in Orders, and a bool distinguishes SHIP from CANCEL."
+  },
+  {
+    "task": "26-app-warehouse",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "Each command has small pure functions, and UNDO goes back to the previous state. But Reserved stores totals that are already contained in Orders, so ship and cancel have to update both."
+  },
+  {
+    "task": "26-app-warehouse",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "Reading, commands and history are clearly separated, and UNDO uses the old state. But the field Free is stored in addition to the orders, so every command has to update both."
+  },
+  {
+    "task": "26-app-warehouse",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "Reading, executing and undoing are cleanly separated. But UndoAction and applyUndo reverse each change individually. Saving the old state would make this part unnecessary."
+  },
+  {
+    "task": "26-app-warehouse",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Checked by the compiler",
+    "reason": "Each command has small pure functions, and UNDO uses the old state. But ship gets the order with Map.find and relies on execute having checked it beforehand."
+  },
+  {
+    "task": "26-app-warehouse",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The warehouse commands are pure functions of their own. But the available stock is calculated in three places, each number is parsed several times, and ReservedByItem duplicates the data from Orders."
+  },
+  {
+    "task": "26-app-warehouse",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Clarity",
+    "reason": "UNDO simply goes back to the previous state. But execute contains a dummy branch for it that always says OK, and CANCEL removes reservations piece by piece instead of removing the order."
+  },
+  {
+    "task": "26-app-warehouse",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Decomposition",
+    "reason": "One loop splits lines, checks rules, maintains the history and collects replies. UNDO reverses each change by hand and searches for reservations recursively to do so."
+  },
+  {
+    "task": "26-app-warehouse",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Decomposition",
+    "reason": "A single loop splits lines, checks rules, changes the stock and collects replies. The sum of the reservations is duplicated, and reservedForItem is never used."
+  },
+  {
+    "task": "26-app-warehouse",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "Command and parseLine cleanly separate reading from executing. But UNDO needs a second type, Entry, and a reversal for each change, although the old state would be enough."
+  },
+  {
+    "task": "26-app-warehouse",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "UNDO reverses each change individually, although the old state would be enough. In addition, exec splits the line, checks the rules, changes the stock and maintains the history."
+  },
+  {
+    "task": "27-core-merge",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Decomposition",
+    "reason": "applyEntry handles both adding and removing an entry, which is good. But the decision for each name is buried in a handwritten loop with six recursive calls."
+  },
+  {
+    "task": "27-core-merge",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Checked by the compiler",
+    "reason": "mergeEntry is clearly separated from the code that collects the results. But it returns a pair of node and conflicts, where None sometimes means deleted and sometimes conflict. A Result would keep the two apart."
+  },
+  {
+    "task": "27-core-merge",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Mutable state",
+    "reason": "Each entry is first turned into a Result and then recorded, which reads well. merged and conflicts are mutable, although a fold or two list functions would be enough."
+  },
+  {
+    "task": "27-core-merge",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Appropriate complexity",
+    "reason": "mergeEntry decides about one entry, mergeMap goes through the names. Collecting the results is awkward: the conflicts are reversed in the fold and then again at the end."
+  },
+  {
+    "task": "27-core-merge",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Appropriate complexity",
+    "reason": "mergeEntry alone decides about an entry, which is a clear separation. The results are collected with a handwritten recursion where List.map and List.collect would be enough."
+  },
+  {
+    "task": "27-core-merge",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Decomposition",
+    "reason": "First comes one Result per name, then conflicts and nodes are collected with List.collect and List.choose, which reads well. But the rules for an entry are deep inside the lambda instead of in a function of their own."
+  },
+  {
+    "task": "27-core-merge",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Mutable state",
+    "reason": "Each name produces its own Result, and the path is only built on the way back. After that, two mutable lists collect what List.collect and List.choose would return directly."
+  },
+  {
+    "task": "27-core-merge",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The same match, which adds or omits a node, appears three times. It takes up so much of folder that the actual rules are hard to see."
+  },
+  {
+    "task": "27-core-merge",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The same block with two recursive calls appears three times, once per comparison. Deciding, collecting and extending paths are all in a single function."
+  },
+  {
+    "task": "27-core-merge",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Clarity",
+    "reason": "The code contains comments that think out loud and a conf' that is calculated and then discarded with ignore. In addition, the block for adding a node appears three times."
+  },
+  {
+    "task": "27-core-merge",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The same block, which adds or omits a node, appears three times. In addition, everything runs in one loop with an index and two accumulators."
+  },
+  {
+    "task": "27-core-merge",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Clarity",
+    "reason": "Everything is in one long lambda in the fold, and the state is a pair accessed with fst acc and snd acc. Names like go, mv, tv and cs make the code even harder to read."
+  },
+  {
+    "task": "28-core-derive",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "simplify and derive are concise and clear. In format, however, the rule for parentheses appears five times as a separate match, and there is no precedence order for the operators."
+  },
+  {
+    "task": "28-core-derive",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Appropriate complexity",
+    "reason": "The rule for parentheses is in one place, and simplify and derive are clear. integerPower implements fast exponentiation by hand, although the built-in function pown already does this."
+  },
+  {
+    "task": "28-core-derive",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "renderBinary keeps the rule for parentheses in one place for three operators. The base of a power has a rule of its own, because precedence puts powers on the same level as numbers."
+  },
+  {
+    "task": "28-core-derive",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "child keeps the rule for parentheses in one place for three operators. The base of a power needs a second rule, because precedence puts powers on the same level as numbers and variables."
+  },
+  {
+    "task": "28-core-derive",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "In format, the rule for parentheses is written out five times. Powers are calculated by a while loop with two mutable variables, although the built-in function pown does that."
+  },
+  {
+    "task": "28-core-derive",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "formatChild keeps the rule for parentheses in one place for three operators. For the base of a power, the output of numbers and variables is written a second time."
+  },
+  {
+    "task": "28-core-derive",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "The code is short and easy to read, and side and sideR hold the rule for parentheses. The two differ only in the comparison, and there is a third function for the base of a power."
+  },
+  {
+    "task": "28-core-derive",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "simplify repeats simplifyStep until nothing changes, although a single pass already simplifies the whole tree from the bottom up. fmt also needs a special case for p = 3 with isPower."
+  },
+  {
+    "task": "28-core-derive",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "In format, the check for parentheses is written out seven times. Two of these checks look for a precedence below 1, which never occurs. This raises questions when reading the code."
+  },
+  {
+    "task": "28-core-derive",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Clarity",
+    "reason": "In format, parentPrec 0 silently means no parentheses, and the base of a power has four branches of its own. You have to read both rules together to understand the parentheses."
+  },
+  {
+    "task": "28-core-derive",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "render receives the precedence and the side, so the rule for parentheses appears almost only once. There is a separate special rule for powers, and simplify does nothing but call simplifyNode."
+  },
+  {
+    "task": "28-core-derive",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "simplify and rawDerive are concise and clear. In format, however, the decision about parentheses appears five times as a separate match, and there is no precedence order for the operators."
+  },
+  {
+    "task": "29-core-vectors",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 5,
+    "criterion": null,
+    "reason": "The code consists of a record with two operators and two short functions. sqrt and the zero vector keep their unit, so the compiler checks every step."
+  },
+  {
+    "task": "29-core-vectors",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Checked by the compiler",
+    "reason": "The structure is clear and short. length removes the unit before the square root and blindly puts it back afterwards, so the compiler no longer checks this step."
+  },
+  {
+    "task": "29-core-vectors",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Checked by the compiler",
+    "reason": "The type and the operators are clear. length removes the unit and adds it back unchecked, although sqrt works with units, and inline is unnecessary here."
+  },
+  {
+    "task": "29-core-vectors",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Checked by the compiler",
+    "reason": "The record and the operators are concise. length discards the unit with float and adds it back unchecked, although sqrt works with units."
+  },
+  {
+    "task": "29-core-vectors",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Checked by the compiler",
+    "reason": "The code is short and clear. In length, float strips the unit from the sum, and it is then added back by hand. With sqrt alone, the compiler would check the unit."
+  },
+  {
+    "task": "29-core-vectors",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Checked by the compiler",
+    "reason": "The type, the operators and total are easy to read. length calculates with a bare float and sets the unit by hand at the end, so a mistake there would go unnoticed."
+  },
+  {
+    "task": "29-core-vectors",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 1,
+    "criterion": "Clarity",
+    "reason": "Two versions of the program follow one another, with notes in prose between them. Plus and times are standalone functions and hide the normal arithmetic operators."
+  },
+  {
+    "task": "29-core-vectors",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 5,
+    "criterion": null,
+    "reason": "The code has two operators on the record and two short functions. The square root and the zero vector keep their unit, so the compiler checks every step."
+  },
+  {
+    "task": "29-core-vectors",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 5,
+    "criterion": null,
+    "reason": "The code consists of a record, two operators and two functions of one line each. The unit is kept all the way to the result and is never set by hand."
+  },
+  {
+    "task": "29-core-vectors",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 5,
+    "criterion": null,
+    "reason": "The record, the operators, length and total each have one clear job. The square root works directly with the unit. Only the zero vector is written in a slightly roundabout way."
+  },
+  {
+    "task": "29-core-vectors",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 5,
+    "criterion": null,
+    "reason": "The record, the operators, length and total are one short line each, and the square root works directly with the unit. Only the inline on every function is unnecessary."
+  },
+  {
+    "task": "29-core-vectors",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Appropriate complexity",
+    "reason": "The calculations are short and keep their unit. But both operators, length and total are inline, although none of these functions needs it."
+  },
+  {
+    "task": "30-core-visits",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Mutable state",
+    "reason": "Sorting and completing visits are small functions of their own, and the loop stays readable. Open visits are records with mutable fields in a Dictionary. An immutable Map whose entries are replaced would be enough."
+  },
+  {
+    "task": "30-core-visits",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "pending, running and inputEnded form a handwritten state machine whose steps you have to follow in your head. A loop with yield in a seq { } block would be enough."
+  },
+  {
+    "task": "30-core-visits",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Clarity",
+    "reason": "The loop is cleanly structured. At the end, the open visits are converted and discarded, and then an empty loop follows. Neither makes sense."
+  },
+  {
+    "task": "30-core-visits",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Mutable state",
+    "reason": "finishVisit and compareVisits are well extracted. The loop still needs a Dictionary, two mutable lists and a flag, where filter and a simple while condition would be enough."
+  },
+  {
+    "task": "30-core-visits",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Mutable state",
+    "reason": "pendingVisits, pendingEvent and finished control a loop that yield would make unnecessary. You have to keep track of three variables to understand the order."
+  },
+  {
+    "task": "30-core-visits",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Clarity",
+    "reason": "A Map holds the open visits, and the process is short. But the visits are tuples of three and four values without names, and the conversion to Visit is duplicated."
+  },
+  {
+    "task": "30-core-visits",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Clarity",
+    "reason": "Open visits are tuples of three values without names, and their meaning only becomes clear where they are taken apart. running is checked but never changed, and the sorting is duplicated."
+  },
+  {
+    "task": "30-core-visits",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The state is passed through a recursion as a Map, entirely without mutable. But sorting and converting are duplicated, and the condition for the end of a visit appears twice, the second time with the comparison reversed."
+  },
+  {
+    "task": "30-core-visits",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Selecting, sorting and converting appear twice, once while events are still coming in and once for the end. A try with a null check does by hand what use takes care of."
+  },
+  {
+    "task": "30-core-visits",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The process is easy to follow. But the code for sorting and converting the visits appears twice, word for word, and the open visits have mutable fields."
+  },
+  {
+    "task": "30-core-visits",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Locality",
+    "reason": "A visit ends only in the branch that deals with the same user. There is no place for the rule that every event can end visits, and the new visit is constructed in two places."
+  },
+  {
+    "task": "30-core-visits",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Mutable state",
+    "reason": "emitSorted outputs visits and, as a side effect, empties the shared list pending. Open visits are tuples without names, and the code for completing them appears twice."
+  },
+  {
+    "task": "31-core-parallel",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "The code builds its own scheduler from a lock, four mutable variables and callbacks, although Async.Parallel accepts a limit. The two variables \"again\" and \"didStart\" hold the same information, and so do two token sources."
+  },
+  {
+    "task": "31-core-parallel",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "The events have clear names. But two mechanisms protect the same state, a MailboxProcessor and a lock. The result is set in four places, and the check for cancellation is repeated again and again."
+  },
+  {
+    "task": "31-core-parallel",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "The possible outcomes of a check have names. Around them, however, is a queue with five mutable variables and five functions that call each other in a circle. Async.Parallel with a limit makes that unnecessary."
+  },
+  {
+    "task": "31-core-parallel",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 1,
+    "criterion": "Appropriate complexity",
+    "reason": "Eight mutable variables, a custom queue and eight functions that call each other. deliver takes three options, only one of which may be set. Async.Parallel with a limit replaces most of this."
+  },
+  {
+    "task": "31-core-parallel",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "pumping and pumpAgain control two nested loops that start the checks. The code that makes sure the function finishes only once, with a lock and a flag, is written out three times."
+  },
+  {
+    "task": "31-core-parallel",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "A custom scheduler made of a lock, counters and a signal that is replaced after every wake-up. complete and failExn are almost the same, and the check for cancellation appears in several places."
+  },
+  {
+    "task": "31-core-parallel",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 1,
+    "criterion": "Clarity",
+    "reason": "An exception is turned into an empty error value, and the semaphore is only created and disposed. The cancellation token does not reach any check, and the structure does not enforce the rules."
+  },
+  {
+    "task": "31-core-parallel",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Mutable state",
+    "reason": "Seven mutable variables hold the state. err, exc, finished and outcome partly say the same thing and can contradict each other, so finishFromState first has to piece the result together."
+  },
+  {
+    "task": "31-core-parallel",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Clarity",
+    "reason": "A loop with Task.WhenAny is easy to follow. However, cases that should never occur return Ok with an empty list, and finished and finalResult never change."
+  },
+  {
+    "task": "31-core-parallel",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Checked by the compiler",
+    "reason": "Async.Parallel with a limit takes care of starting, order and cancellation, and the rest is short. However, the error travels as obj inside an exception and is recovered with unbox, which the compiler does not check."
+  },
+  {
+    "task": "31-core-parallel",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Six intertwined functions share six mutable variables, and each check adds a token source. The result is held in a Choice with three unnamed cases."
+  },
+  {
+    "task": "31-core-parallel",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "The outcomes of a check have names, and the flow is readable. However, the workers with their counter, lock and result array are built by hand. Async.Parallel with a limit makes that unnecessary."
+  },
+  {
+    "task": "32-core-loader",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Appropriate complexity",
+    "reason": "start and fail have one job each, and WaitAsync handles cancellation in one line. LoadCell only wraps a single field, and toStart is changed from inside the lock."
+  },
+  {
+    "task": "32-core-loader",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Appropriate complexity",
+    "reason": "GetOrAdd decides without a separate lock who loads, and starting is separated from waiting. The class Attempt only wraps a TaskCompletionSource and adds hardly anything."
+  },
+  {
+    "task": "32-core-loader",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Appropriate complexity",
+    "reason": "Start separates lookup, starting and cleanup into clear steps. Exceptions are first packed into a Result and then thrown again in get, although the task can carry them on its own."
+  },
+  {
+    "task": "32-core-loader",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "The lock covers only the lookup and the insertion. Still, get does lookup, start, error handling and waiting all in one piece, and the class only passes on its three fields, where a record would be enough."
+  },
+  {
+    "task": "32-core-loader",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "A custom gate class, custom waiting with cancellation and a Lazy that refers to itself through a null variable. The code that unwraps the exception appears three times. WaitAsync makes most of this unnecessary."
+  },
+  {
+    "task": "32-core-loader",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "A custom wrapper for keys, a record with only one field, a Result inside the task and hand-built waiting with cancellation. On top of that, get does lookup, start and cleanup in one. WaitAsync makes much of this unnecessary."
+  },
+  {
+    "task": "32-core-loader",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 5,
+    "criterion": null,
+    "reason": "A record with private fields, plus GetOrAdd with a Lazy that starts the task. There is no separate lock and no flag, and get reads as three steps."
+  },
+  {
+    "task": "32-core-loader",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "GetOrAdd with Lazy is a good core. However, creating, starting and cleaning up are deeply nested in one expression, including a mutable variable that is needed only for TryRemove."
+  },
+  {
+    "task": "32-core-loader",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "The lock returns the TaskCompletionSource, but not whether it is new. The Async.Start that follows therefore cannot tell who should load. Otherwise the code is concise."
+  },
+  {
+    "task": "32-core-loader",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "Lookup, creation, loading and cleanup are all in one expression under the lock. This protects the ConcurrentDictionary twice, and the fields of the record are open to everyone."
+  },
+  {
+    "task": "32-core-loader",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "Lookup, creation, starting and error handling are all in a single expression under the lock. The dictionary and the lock are public in the record, so anyone can change them."
+  },
+  {
+    "task": "32-core-loader",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Appropriate complexity",
+    "reason": "Acquire, Forget and Get each have a clear job. However, a lock around a ConcurrentDictionary protects it twice, and the public Load bypasses the cache and is not used anywhere."
+  },
+  {
+    "task": "33-lib-upload",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "The code builds the multipart body by hand from .NET objects and changes them step by step, although FsHttp has its own building blocks for this. The Bearer token is also put together by hand."
+  },
+  {
+    "task": "33-lib-upload",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 5,
+    "criterion": null,
+    "reason": "The http block describes the request once from top to bottom, and the note is appended only when needed. Before that, address, query and idempotency key are given names of their own."
+  },
+  {
+    "task": "33-lib-upload",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "The query text and the multipart body are created by hand with mutated .NET objects, although FsHttp can do both itself. Everything is in one long function in which the actual request gets lost."
+  },
+  {
+    "task": "33-lib-upload",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "The file name is written into the internals of the request afterwards through request.part instead of being passed to binaryPart. The idempotency key is also built in a roundabout way, with runes and int comparisons."
+  },
+  {
+    "task": "33-lib-upload",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "The query text and the multipart body are built by hand, the body by mutating .NET objects. FsHttp only sets the headers, and everything is in one function."
+  },
+  {
+    "task": "33-lib-upload",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Clarity",
+    "reason": "The steps are clearly separated. However, filePart contains the whole request and not just the file part, and FsHttp.Dsl, written out every time, makes the chains hard to read."
+  },
+  {
+    "task": "33-lib-upload",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "The query text is put together by hand with question marks and &, although FsHttp can do that. The check for an empty query never applies, because shop is always included."
+  },
+  {
+    "task": "33-lib-upload",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 5,
+    "criterion": null,
+    "reason": "Address, query, headers and body follow each other in a short chain, and the note is added only if there is one. The rule for the idempotency key is in a function of its own."
+  },
+  {
+    "task": "33-lib-upload",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 5,
+    "criterion": null,
+    "reason": "The parts of the body are a list that contains the note only if there is one. After that, the request reads as one chain from top to bottom."
+  },
+  {
+    "task": "33-lib-upload",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Clarity",
+    "reason": "Building the request in steps is good. Names like ctx and fileCtx say little, and the request is passed sometimes through the chain and sometimes as the last argument, which slows down reading."
+  },
+  {
+    "task": "33-lib-upload",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "The body is created by hand from .NET objects, although in a function of its own. The idempotency key is filled in with a buffer and a counting loop, where String.map would be enough."
+  },
+  {
+    "task": "33-lib-upload",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The whole http block appears twice, just because of the line for the note. Every change to the address, the headers or the file has to be made in both places."
+  },
+  {
+    "task": "34-lib-contacts",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Mutable state",
+    "reason": "The attributes of the row are in a mutable list that is extended later, where an if expression would be enough. The HTMX attributes are written as plain strings, and contactRow receives the whole page."
+  },
+  {
+    "task": "34-lib-contacts",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Dependencies",
+    "reason": "The row receives the whole page and a bool and decides for itself whether to load more. If the attributes were passed in, contactRow would only have to know the contact."
+  },
+  {
+    "task": "34-lib-contacts",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Clarity",
+    "reason": "Address, row and counter are well separated. However, the HTMX attributes appear as text in the code, where a typo goes unnoticed, although the library has functions for them."
+  },
+  {
+    "task": "34-lib-contacts",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 5,
+    "criterion": null,
+    "reason": "contactRow is given the extra attributes and knows nothing about loading more. Whether more is loaded is decided in one place, and the attributes for it are in a function of their own."
+  },
+  {
+    "task": "34-lib-contacts",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Clarity",
+    "reason": "contactRow receives only the contact and extra attributes, which is a good separation. However, the HTMX attributes are written as plain strings, although the library has functions for them."
+  },
+  {
+    "task": "34-lib-contacts",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "The cells appear only once, in rowCells, which is a good separation. However, contactRow and nextPageRow both build the tr with the id themselves. One row function with extra attributes would be enough."
+  },
+  {
+    "task": "34-lib-contacts",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The id of the row appears twice in the code, once right next to baseAttrs, which already contains it. Each call finds the last row by comparing whole contacts with List.last."
+  },
+  {
+    "task": "34-lib-contacts",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Clarity",
+    "reason": "The character & is created in a puzzling way as string (char 38). The last row is first built normally, then removed with removeAt and appended again, instead of being built correctly right away."
+  },
+  {
+    "task": "34-lib-contacts",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "Two functions decide whether more is loaded: one returns isLast, the other checks HasMore. HTMX attributes appear as loose pairs of text in the code, although the library has functions for them."
+  },
+  {
+    "task": "34-lib-contacts",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Decomposition",
+    "reason": "contactRow is cleanly separated and is given extra attributes. contactRows, on the other hand, builds the empty row, address, attributes and counter itself and checks HasMore and the last row separately."
+  },
+  {
+    "task": "34-lib-contacts",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Custom escaping with StringBuilder and a custom HTMX module rebuild what the libraries can already do. On top of that, there are around twenty helper functions in three modules for one small table."
+  },
+  {
+    "task": "34-lib-contacts",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 5,
+    "criterion": null,
+    "reason": "Each part of the table has a small function with a clear name. sentinelRow uses contactRow with extra attributes, and contactRows only puts the parts together."
+  },
+  {
+    "task": "35-lib-stations",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Two providers read the same text. After that, two lists are processed side by side and need a branch for unequal lengths. The outer try reports every exception as NotJson, whatever its cause."
+  },
+  {
+    "task": "35-lib-stations",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Clarity",
+    "reason": "readItem checks one station, collect gathers the results and stops at the first error. However, the outer try encloses everything and reports every exception as NotJson, whatever its cause."
+  },
+  {
+    "task": "35-lib-stations",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The text is read twice with two providers, first to check it, then to convert it. Both samples have to match, and NotJson is created in two places."
+  },
+  {
+    "task": "35-lib-stations",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "The text is read twice, and the resulting value document is left unused without explanation. In addition, the recursive call with an index sits inside the try and three branches."
+  },
+  {
+    "task": "35-lib-stations",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "Reading, checking and collecting are all in one function. In the loop over an index, if, try and two more branches are nested inside each other."
+  },
+  {
+    "task": "35-lib-stations",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "The try covers only the reading of the two fields. However, checking, converting, collecting and counting the index are all together in one nested loop."
+  },
+  {
+    "task": "35-lib-stations",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Mutable state",
+    "reason": "A mutable list and the variable firstInvalid collect the result as a side effect in Seq.iteri. After the first error the loop keeps running and has to check for it every time."
+  },
+  {
+    "task": "35-lib-stations",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Thanks to the extended sample, missing fields are options. Three branches return the same error, the list grows at the end with @, and the outer try turns every error into NotJson."
+  },
+  {
+    "task": "35-lib-stations",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "Reading, checking and collecting are all in one function, with try and two match expressions inside the recursive loop. Readers have to dig through the nesting to find out which rule currently applies."
+  },
+  {
+    "task": "35-lib-stations",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Clarity",
+    "reason": "Because of the extended sample, missing fields are options, and a single match checks them. However, the outer try also encloses the loop and reports every error as NotJson."
+  },
+  {
+    "task": "35-lib-stations",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Decomposition",
+    "reason": "collect combines the results separately and stops at the first error. However, the check of a single station has no name and sits inside an Array.mapi together with its try."
+  },
+  {
+    "task": "35-lib-stations",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "Reading the text is cleanly separated. After that, one loop over the index checks, converts and collects, and even its call to itself is inside the try."
+  },
+  {
+    "task": "36-lib-images",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Appropriate complexity",
+    "reason": "The types are complete and parse stays readable. The code turns off Argu's handling of --help and then handles it itself, which is why PrintUsage appears twice."
+  },
+  {
+    "task": "36-lib-images",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "Argu does all the checks, and parse stays short and readable. The second catch branch repeats the first, and the types are joined with the keyword \"and\" for no reason."
+  },
+  {
+    "task": "36-lib-images",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Files is marked as mandatory, yet parse checks for the empty list again itself. Descriptions of the options are missing, and every exception becomes an error text without being examined."
+  },
+  {
+    "task": "36-lib-images",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "The types describe the commands completely, and parse only converts them. The two catch branches do exactly the same thing, so the first is superfluous."
+  },
+  {
+    "task": "36-lib-images",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The types are concise and parse is easy to read. However, two catch branches do the same thing, help is handled separately as well, and the options have no descriptions."
+  },
+  {
+    "task": "36-lib-images",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "Types and conversion are clearly separated. Two catch branches return the same text, and the case without a command is handled again by hand despite RequireSubcommand."
+  },
+  {
+    "task": "36-lib-images",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "A custom class with an interface only makes Argu throw exceptions, which it can do by itself. The options of resize and clean have no description."
+  },
+  {
+    "task": "36-lib-images",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "The types describe everything necessary. A custom exiter and two CliPrefix attributes only repeat Argu's defaults, and two catch branches do the same thing."
+  },
+  {
+    "task": "36-lib-images",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Redundancy",
+    "reason": "Resize and Clean are duplicated in the types. Errors arrive as a Result and also through two identical catch branches, and the code checks for missing files again with its own text."
+  },
+  {
+    "task": "36-lib-images",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Three catch branches all return the same text. ExceptionExiter and CliPrefix repeat Argu's defaults, and the case without a command is covered twice despite RequireSubcommand."
+  },
+  {
+    "task": "36-lib-images",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "parse picks Width, Files and DryRun out of the lists itself with tryPick and exists instead of using GetResult and Contains. It checks mandatory arguments again with its own error texts."
+  },
+  {
+    "task": "36-lib-images",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "parse gathers the width and the files itself with tryPick and collect, which GetResult can already do. This leads to a separate branch for the missing width and deeply nested match expressions."
+  },
+  {
+    "task": "37-lib-filter",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 5,
+    "criterion": null,
+    "reason": "Each level of the grammar is a small named parser. applyComparison evaluates the operator for numbers and texts in one place, which keeps the evaluation short."
+  },
+  {
+    "task": "37-lib-filter",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Appropriate complexity",
+    "reason": "Small named parsers, and applyComparison evaluates the operator in only one place. Only the parser for texts reads the character stream by hand, although the functions between and manySatisfy would be enough."
+  },
+  {
+    "task": "37-lib-filter",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "The levels of the grammar are clearly separated and named. In compareValues, however, the choice between Equal, Less and Greater appears twice, once for numbers and once for texts."
+  },
+  {
+    "task": "37-lib-filter",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "The grammar is divided well into named parsers. However, the text parser controls the character stream by hand, where between and manySatisfy would be enough, and the choice of operator appears twice."
+  },
+  {
+    "task": "37-lib-filter",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The chains for and and or are built the same way twice with many and fold, although chainl1 does exactly that. The choice of operator is also duplicated, for numbers and for texts."
+  },
+  {
+    "task": "37-lib-filter",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The grammar consists of small named parsers. However, the choice of operator appears twice in matches, and poperator needs a branch with failwith that is never supposed to be reached."
+  },
+  {
+    "task": "37-lib-filter",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Composability",
+    "reason": "The rules for and and or take exactly two parts, which leaves no room for longer chains. Numbers that are too large throw an exception, and the choice of operator is duplicated."
+  },
+  {
+    "task": "37-lib-filter",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The choice by operator is duplicated for numbers and texts. The word boundary is checked only for not, there is no shared building block for and and or, and the >>= id in the number parser is hard to interpret."
+  },
+  {
+    "task": "37-lib-filter",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Checked by the compiler",
+    "reason": "Reserved words and numbers that are too large throw exceptions, although parse promises a Result. The chains for and and or are built by hand twice, and the choice of operator appears twice."
+  },
+  {
+    "task": "37-lib-filter",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "Each level of the grammar is a short parser, and the evaluation names every case. Only the choice by operator appears twice, once for numbers and once for texts."
+  },
+  {
+    "task": "37-lib-filter",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Redundancy",
+    "reason": "matches branches by operator first and then by type again each time, so TypeMismatch appears six times. The chains for and and or are built by hand, where chainl1 would be enough."
+  },
+  {
+    "task": "37-lib-filter",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Checked by the compiler",
+    "reason": "A number that is too large throws an exception, which is caught right afterwards along with any other. An option would be enough. The word boundary appears three times, for and, or and not. The comparison is solved well."
+  },
+  {
+    "task": "38-lib-periods",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "The generator mixes three kinds of periods. On top of that come a check for null, a check for bounds and two hand-written recursions. Everything is in one function of about a hundred lines."
+  },
+  {
+    "task": "38-lib-periods",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 5,
+    "criterion": null,
+    "reason": "Two short generators produce only valid periods. coveredDays, sortedByFirst and separated each check one rule as a short chain, and each gets its own label."
+  },
+  {
+    "task": "38-lib-periods",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Three special generators with weights are added to a generator that already covers these cases. Rules are turned into text and then into an exception instead of being combined as a property."
+  },
+  {
+    "task": "38-lib-periods",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Appropriate complexity",
+    "reason": "Generators, rules and labels are cleanly separated. However, the function separated recursively compares every pair in both directions and calculates with int64, although List.pairwise with one comparison would be enough."
+  },
+  {
+    "task": "38-lib-periods",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Composability",
+    "reason": "The rules are exceptions in a fixed order instead of values that can be combined into a property. The text with Input and Result appears four times in almost the same form."
+  },
+  {
+    "task": "38-lib-periods",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Mutable state",
+    "reason": "The rules have their own named functions. Two of them, however, work with bool arrays, mutable flags and nested loops, where Set and List.pairwise say the same in a few lines."
+  },
+  {
+    "task": "38-lib-periods",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 5,
+    "criterion": null,
+    "reason": "The four rules are called coversExactly, isSorted, hasGaps and isWellFormed, and each is a short chain. At the end each one gets its text and they are combined."
+  },
+  {
+    "task": "38-lib-periods",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 5,
+    "criterion": null,
+    "reason": "Generators and daysOf stand on their own, and the four rules are short chains with the label attached directly. At the end they only have to be combined, which makes the code straightforward to read."
+  },
+  {
+    "task": "38-lib-periods",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Each condition is wrapped in its own forAll over a fixed value just to set a label. Rule 3 builds all pairs by index and checks rule 4 again in the process."
+  },
+  {
+    "task": "38-lib-periods",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "Rule 3 builds all pairs by index and then filters them, where List.pairwise would be enough. The generator lists each length individually, and everything is in a single function."
+  },
+  {
+    "task": "38-lib-periods",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Valid periods are calculated from arbitrary numbers with modulo, and the reason for x / 3 + 7 remains unclear. There are also a bool array, index comparisons and exceptions, where a generator and labels would be enough."
+  },
+  {
+    "task": "38-lib-periods",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 5,
+    "criterion": null,
+    "reason": "Each rule is a named value made from a short chain and gets its label. The custom shrinker leaves out individual periods and, at two lines, stays appropriately small."
+  },
+  {
+    "task": "39-ce-deployment",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Both builders contain the same methods, including the For loop with ResizeArray. The shared entry type allows entries in the wrong block, which are then silently dropped."
+  },
+  {
+    "task": "39-ce-deployment",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Run names every case and is easy to read. However, Yield, Combine, Delay and For are identical in both builders, and the shared entry type allows region in a service."
+  },
+  {
+    "task": "39-ce-deployment",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Yield, Combine, Delay and For are identical in both builders. A shared entry type also allows region in a service and silently ignores it."
+  },
+  {
+    "task": "39-ce-deployment",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Mutable state",
+    "reason": "A block consists of two mutable lists, and combine changes its first parameter. In addition, eight methods are identical in both builders, and a service inside a service silently disappears."
+  },
+  {
+    "task": "39-ce-deployment",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Checked by the compiler",
+    "reason": "There are separate entry types, but env, port, image and region return obj. Yield checks the type only at run time and throws exceptions, and both builders repeat the same methods."
+  },
+  {
+    "task": "39-ce-deployment",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Run reads each value from the list without mutable state. However, the other methods are the same in both builders, and the shared entry type allows region in a service."
+  },
+  {
+    "task": "39-ce-deployment",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "A tree of entries and four overloads of Combine in each builder replace a simple list. Everything is duplicated in both builders, even methods that make no sense in the block in question."
+  },
+  {
+    "task": "39-ce-deployment",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "The shared base class avoids duplicated methods. However, nobody needs While, TryWith, TryFinally or Using, and Run mixes image, port and env from the deployment level into the services by its own rules."
+  },
+  {
+    "task": "39-ce-deployment",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Redundancy",
+    "reason": "Both builders repeat the same methods, including an unnecessary While loop. There is also only one entry type for both blocks, so wrong entries silently disappear."
+  },
+  {
+    "task": "39-ce-deployment",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The evaluation needs no mutable variables. However, both builders repeat the same methods, including an unnecessary YieldFromFinal, and entries that do not fit silently disappear."
+  },
+  {
+    "task": "39-ce-deployment",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 0,
+    "criterion": null,
+    "reason": "The answer contains no code."
+  },
+  {
+    "task": "39-ce-deployment",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Each block has its own immutable state. However, the rule that the last value counts is stated both in the apply functions and in Combine, and a region in a service is silently ignored."
+  },
+  {
+    "task": "40-ce-form",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The type Check makes the signatures easy to read. However, the function each repeats the code for the path and for joining the errors, and Combine receives the second step already evaluated."
+  },
+  {
+    "task": "40-ce-form",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "The type Check makes the signatures readable, and later steps run only when needed. The function \"each\" repeats the code for the path that is already in the function \"field\". It also collects values and errors in its own recursion and has to reverse both lists."
+  },
+  {
+    "task": "40-ce-form",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The function \"each\" repeats the code for the path that is already in the function \"field\" and manages values and groups of errors in its own recursion. Delay evaluates immediately, so later steps cannot be held back."
+  },
+  {
+    "task": "40-ce-form",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "The type Check keeps the signatures short, and Delay, Run and Combine work together cleanly. However, the function each repeats the code for the path that is already in the function \"field\" and collects in two local mutable lists."
+  },
+  {
+    "task": "40-ce-form",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The function \"each\" repeats the code for the path that is already in the function \"field\" instead of calling it, and BindReturn spells out Result.map. Combine receives the second step already evaluated instead of as a function."
+  },
+  {
+    "task": "40-ce-form",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Mutable state",
+    "reason": "The builder is clean and evaluates later steps only when needed. However, the function each keeps four mutable variables, including the flag failed, and repeats the code for the path instead of using field."
+  },
+  {
+    "task": "40-ce-form",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "MergeSources2 and MergeSources3 are superfluous, the version for two checks is enough. The function \"each\" spells out the joining of errors again and leaves the index unused."
+  },
+  {
+    "task": "40-ce-form",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The builder is concise and delays later steps. However, the function each repeats the code for the path that is already in the function \"field\" and the joining of errors, rebuilds a fold by hand and appends every value to the end of the list."
+  },
+  {
+    "task": "40-ce-form",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "IfThenElse and And are not among the methods that F# calls for a block, and Run only returns its input. The function \"each\" repeats the code for the path and collects the results in its own recursion."
+  },
+  {
+    "task": "40-ce-form",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The function \"each\" repeats the code for the path that is already in the function \"field\" and needs a failwith for a case that is not supposed to exist. Delay evaluates immediately, so Combine receives the second step already finished."
+  },
+  {
+    "task": "40-ce-form",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The function \"each\" repeats the code for the path that is already in the function \"field\". Delay evaluates immediately, and the builder lacks a method that brings independent checks together."
+  },
+  {
+    "task": "40-ce-form",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The function \"each\" separates errors and values in an understandable way, but repeats the code for the path that is already in the function \"field\". Delay evaluates immediately, so Combine receives the second step already finished."
+  },
+  {
+    "task": "41-ce-table",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "The class Table only wraps a sequence. Grouping and sorting are built by hand, although List.groupBy and List.sortBy do exactly that."
+  },
+  {
+    "task": "41-ce-table",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "Most operations are a single call to a list function. However, groupBy is rebuilt with a Dictionary and a second list, although List.groupBy can do that, and join contains the same grouping code a second time."
+  },
+  {
+    "task": "41-ce-table",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Even take and the sorting are built by hand with an enumerator, a counter and an index, and groupBy needs three collections. No method is marked as an operation of the block."
+  },
+  {
+    "task": "41-ce-table",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "join and groupBy each build their own comparer and keep null keys in a second collection. Sorting is rebuilt by hand, too. List.groupBy and List.sortBy would make almost all of this unnecessary."
+  },
+  {
+    "task": "41-ce-table",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 1,
+    "criterion": "Appropriate complexity",
+    "reason": "Each row carries its own plan made of obj values, which Run puts back together. In addition, the shared builder holds a mutable cache for join and the current row."
+  },
+  {
+    "task": "41-ce-table",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Query only wraps a list and leads to a duplicated For and join. Sorting and grouping are rebuilt by hand, and both join and groupBy contain special handling for null keys."
+  },
+  {
+    "task": "41-ce-table",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Sorting, grouping and collecting are built by hand, although the list functions can do that. Bind and Run are superfluous, and in join the list order is filled but never read."
+  },
+  {
+    "task": "41-ce-table",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "where, sortBy, take and select are each a single call to a list function. However, groupBy is rebuilt with a Dictionary and a second list, and there is a separate class JKey for the keys."
+  },
+  {
+    "task": "41-ce-table",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "groupBy keeps indexes in a Dictionary and rebuilds the entire list of groups for every row, where List.groupBy would be enough. No method is marked as an operation of the block."
+  },
+  {
+    "task": "41-ce-table",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Sorting with an index and grouping with a Dictionary and a list are built by hand, although List.sortBy and List.groupBy do exactly that. join contains the same grouping code a second time."
+  },
+  {
+    "task": "41-ce-table",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 0,
+    "criterion": null,
+    "reason": "The answer contains no code."
+  },
+  {
+    "task": "41-ce-table",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Extracting hashJoin makes sense. However, take, sorting and grouping are built by hand, although there are list functions for them, and the type Table has to be unwrapped in almost every method."
+  },
+  {
+    "task": "42-ce-async-result",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "The names are clear, there are only the necessary methods, and the keyword use releases the resource in one place. Combine repeats the unwrapping of Ok and Error instead of calling Bind."
+  },
+  {
+    "task": "42-ce-async-result",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "There are only the necessary methods, and Source converts all kinds of steps in one place. But Combine unwraps Ok and Error again instead of calling Bind."
+  },
+  {
+    "task": "42-ce-async-result",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "One Bind variant takes Func instead of a function, a second Using ignores the resource, and Run only passes its input through. These special paths hide the simple core."
+  },
+  {
+    "task": "42-ce-async-result",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "The core is clearly structured. The task does not require loops, TryWith, TryFinally or Run, and Result is converted both in Source and in a second ReturnFrom."
+  },
+  {
+    "task": "42-ce-async-result",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "Use unwraps the result itself and releases the resource at the same time, instead of leaving the unwrapping to Bind. As a result, the same case distinction appears four times."
+  },
+  {
+    "task": "42-ce-async-result",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "Source separates the three sources cleanly. The task does not require loops, TryWith, TryFinally or an empty Run, and For and While contain the same error logic with a mutable flag."
+  },
+  {
+    "task": "42-ce-async-result",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 1,
+    "criterion": "Clarity",
+    "reason": "Using releases the resource before the rest runs, and Run, TryWith and TryFinally already do their work while the block is being built. There are also a flag for the release and loops that are not required."
+  },
+  {
+    "task": "42-ce-async-result",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "Bind is concise, and Source separates the sources. BindReturn, Run, exception handling and two almost identical loops are not required and make up more than half of the builder."
+  },
+  {
+    "task": "42-ce-async-result",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "F# never calls methods named IfThen and IfThenElse in a builder, and one of them makes up a value with Unchecked.defaultof. The swapped curried arguments of Bind and Use are confusing to read."
+  },
+  {
+    "task": "42-ce-async-result",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "Bind and Using are clear. The task does not require ReturnFromFinal, Run, BindReturn, loops or exception handling, and Ok and Error are unwrapped the same way in three methods."
+  },
+  {
+    "task": "42-ce-async-result",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "TryWith, TryFinally and a second way of releasing resources are not required, and every method has a comment. Zero uses Unchecked.defaultof to make up a value for any type."
+  },
+  {
+    "task": "42-ce-async-result",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "The three sources are cleanly separated with Source. Loops, TryWith and TryFinally are not required, For and While are alike, and long comments repeat the task."
+  },
+  {
+    "task": "43-ce-flow",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Mutable state",
+    "reason": "All lines share one context with two counters and a Dictionary of obj. Bind has to set the current line and reset it in finally so that previous reaches the right storage."
+  },
+  {
+    "task": "43-ce-flow",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Checked by the compiler",
+    "reason": "The storage is a tree that follows the structure of the flow, without any counters. But the values are stored as obj in a mutable class with null, and their types are checked only at run time, by unbox."
+  },
+  {
+    "task": "43-ce-flow",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Checked by the compiler",
+    "reason": "The storage slot follows from the position in the flow, without any counters. But the values are stored as obj in a shared Dictionary, and previous and scan duplicate the access to it."
+  },
+  {
+    "task": "43-ce-flow",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Checked by the compiler",
+    "reason": "The state is passed openly from step to step, but it is stored as obj and needs casts everywhere. Delay is unnecessary and repeats the case distinction from Bind."
+  },
+  {
+    "task": "43-ce-flow",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Mutable state",
+    "reason": "A shared counter assigns the slots in a list of obj, so the order of the calls determines the storage. The code that fetches the cell is duplicated in previous and scan."
+  },
+  {
+    "task": "43-ce-flow",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Checked by the compiler",
+    "reason": "Short and without counters: the path in the flow determines the storage slot. But the values are stored as obj in a shared Dictionary, and their types are checked only at run time, by unbox."
+  },
+  {
+    "task": "43-ce-flow",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Mutable state",
+    "reason": "A mutable context with a counter, a path and a Dictionary of obj controls everything. previous and scan build the same key from a reversed list and the counter, and the input type is missing from Flow."
+  },
+  {
+    "task": "43-ce-flow",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Mutable state",
+    "reason": "A mutable index assigns cells of obj with a Has flag, so the order of the calls determines the storage. Loops, Using and exception handling are not required."
+  },
+  {
+    "task": "43-ce-flow",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Mutable state",
+    "reason": "StateNode has five mutable parts, and every node knows the list of all nodes. The comment about this is confusing, and the tree is really still a flat list."
+  },
+  {
+    "task": "43-ce-flow",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 1,
+    "criterion": "Dependencies",
+    "reason": "The storage slot depends on the file name and line number from the StackTrace, and the context sits in a global ThreadLocal variable. These hidden dependencies are not a sound basis for the solution."
+  },
+  {
+    "task": "43-ce-flow",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Checked by the compiler",
+    "reason": "Input, storage and even the context are passed on as obj and cast back everywhere. Flow hides the input type, and a shared counter assigns the storage."
+  },
+  {
+    "task": "43-ce-flow",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Mutable state",
+    "reason": "A mutable counter assigns cells of obj in a Dictionary, so the order of the calls determines the storage. Zero throws an exception, and Zero and Combine are not required."
+  },
+  {
+    "task": "44-ce-saga",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Redundancy",
+    "reason": "Combine repeats the code of Bind. For and While also contain the same code. Saga.run only forwards to a second module. There are also two methods called IfThenElse, which F# never calls in a builder."
+  },
+  {
+    "task": "44-ce-saga",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The undoing is in one place. But For and While contain the same error logic with two flags each, Combine repeats Bind, and almost every method unwraps Saga again."
+  },
+  {
+    "task": "44-ce-saga",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 1,
+    "criterion": "Appropriate complexity",
+    "reason": "A custom interpreter with nodes, frames and obj values takes the place of simple functions. Its main loop controls everything through mutable flags and is almost impossible to follow."
+  },
+  {
+    "task": "44-ce-saga",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Combine uses Bind, and the context encapsulates the undoing. But For and While contain the same error logic with two flags each, and count is maintained by hand alongside the list."
+  },
+  {
+    "task": "44-ce-saga",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "Combine uses the same function as Bind, which is good. F# never calls methods named IfThen and IfThenElse in a builder, Run only passes its argument through, and For and While contain almost the same loop."
+  },
+  {
+    "task": "44-ce-saga",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "runWithStack and undoTo are clear, small functions. But For and While contain the same error logic with two mutable flags each, and Combine repeats Bind."
+  },
+  {
+    "task": "44-ce-saga",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The context encapsulates the undo list cleanly. For and While contain the same error logic with two mutable flags each, and IfThenElse and TryFinally are superfluous."
+  },
+  {
+    "task": "44-ce-saga",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Redundancy",
+    "reason": "Bind, BindReturn and Combine unwrap the result in the same way, and For and While are just as similar to each other. TryFinally, Using and Run are not required, and names like SA and runS explain nothing."
+  },
+  {
+    "task": "44-ce-saga",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Locality",
+    "reason": "Only step turns an exception into a result. If the code in the block throws, the undo list carried along is lost. The custom Ok shadows the standard one, and For and While are almost identical."
+  },
+  {
+    "task": "44-ce-saga",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Saga is a simple function, and undoTo does the undoing in one place. For and While repeat the same error logic with two mutable flags each, and Combine repeats Bind."
+  },
+  {
+    "task": "44-ce-saga",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Clarity",
+    "reason": "The journal encapsulates the undo list well. But Unwind empties it as soon as it is called instead of when the Async starts, Combine repeats Bind, and TryFinally is not required."
+  },
+  {
+    "task": "44-ce-saga",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Redundancy",
+    "reason": "The loop that undoes the steps is in TryWith and again in unwind. For and While also contain the same error logic, and Combine repeats Bind."
+  },
+  {
+    "task": "45-design-repair",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "Private unions with named fields and patterns directly in the parameter keep each step short. But device and price appear in four types and are repackaged every time."
+  },
+  {
+    "task": "45-design-repair",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "The steps take the old state apart right in the parameter and stay very short. But device and price are repeated in four types instead of appearing once in the quote."
+  },
+  {
+    "task": "45-design-repair",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Clarity",
+    "reason": "Each state wraps the previous one, so device and price appear only once. The fields have no names, and describe has to unwrap up to four nested constructors."
+  },
+  {
+    "task": "45-design-repair",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "Private records enforce the order, and describe is easy to read. But device and price are defined again in four types and copied along field by field."
+  },
+  {
+    "task": "45-design-repair",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "Five private records and short functions clearly define the permitted steps. But another field next to Device and Price would have to be added to every type and every step."
+  },
+  {
+    "task": "45-design-repair",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "Five private records with named fields enforce the order. But device and price appear in four types and are copied individually in every step instead of passing on the quote."
+  },
+  {
+    "task": "45-design-repair",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Checked by the compiler",
+    "reason": "All steps take the union Repair and otherwise throw invalidOp \"impossible\", although any caller can trigger this case. The types do not protect the order."
+  },
+  {
+    "task": "45-design-repair",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "Private types with named fields, and each step is one line. But device and price appear in four types and are transferred individually to each new state."
+  },
+  {
+    "task": "45-design-repair",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Clarity",
+    "reason": "The steps are pleasantly short, but the types only say string * decimal * string, without names for device and reason. Device and price are copied again into every state."
+  },
+  {
+    "task": "45-design-repair",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "Each state has a private record with clear field names. approve, decline and finish each copy device and price individually, because no type contains the previous state."
+  },
+  {
+    "task": "45-design-repair",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Checked by the compiler",
+    "reason": "Each state contains the previous one, and nothing is copied. But the records are not private, so an Approval or Completion can be built anywhere without the functions."
+  },
+  {
+    "task": "45-design-repair",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Checked by the compiler",
+    "reason": "The records are not private, so any other file can build a finished repair itself without approval. The AutoOpen module around the union also makes all steps visible without a prefix."
+  },
+  {
+    "task": "46-design-cameras",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Return and HandOver contain the same check with four cases instead of sharing it. The value Some None for an available camera and the pattern Desk cameras in every branch make the code harder to read."
+  },
+  {
+    "task": "46-design-cameras",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "decide has a uniform structure, and the state has clear names. But Return and HandOver contain the same four branches and differ only in the events."
+  },
+  {
+    "task": "46-design-cameras",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "CameraAvailable and CameraLent are unambiguous and do not clash with any event. But the rule for returning a camera is copied in full in HandOver instead of being shared."
+  },
+  {
+    "task": "46-design-cameras",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "setState keeps evolve pleasantly short. decide lacks such a helper: the four branches of the return check are in Return and again in HandOver."
+  },
+  {
+    "task": "46-design-cameras",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The check whether the right person is returning the camera is duplicated in Return and HandOver. In addition, the value Some None means available, and the cameras are just called map in the code."
+  },
+  {
+    "task": "46-design-cameras",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Return and HandOver check the borrower with the same block twice. Available is written as Some None in the code, which has to be explained by a comment on the type."
+  },
+  {
+    "task": "46-design-cameras",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "known shortens the lookup, but the return check is still duplicated in Return and HandOver. LentTo is the name of both the status and the rejection, often in the same line."
+  },
+  {
+    "task": "46-design-cameras",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Available and Out make the state unambiguous. But Return and HandOver look up the camera separately and repeat the branches for unknown, available and rented."
+  },
+  {
+    "task": "46-design-cameras",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "A separate status type makes the cases readable. But HandOver repeats the entire check from Return with UnknownCamera, NotLent and LentTo, so a change to the rule affects two places."
+  },
+  {
+    "task": "46-design-cameras",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The type Status clearly names available and rented. But the check whether the right person is returning the camera is fully duplicated in Return and HandOver."
+  },
+  {
+    "task": "46-design-cameras",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Only the check for lending is extracted, and despite its name, lendable returns the reason for the rejection. The return check, which is needed twice, is duplicated."
+  },
+  {
+    "task": "46-design-cameras",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The return check with four branches is duplicated in Return and HandOver. evolve alternates between Map.add and Map.change, although both only set a value here."
+  },
+  {
+    "task": "47-design-expenses",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "Reading an amount relies on indices, two loops and three mutable values. convert drags four parameters through a recursion where filter, distinct and map are enough."
+  },
+  {
+    "task": "47-design-expenses",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Checked by the compiler",
+    "reason": "Each field is read only once. But after that, problems and values are handled separately, so check has to throw an exception with invalidOp in two cases that the types do not rule out."
+  },
+  {
+    "task": "47-design-expenses",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "validateItem wraps each result first in a Result and then in a list. convert maintains two lists in its own recursion, although filter, distinct and map are enough."
+  },
+  {
+    "task": "47-design-expenses",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Amounts are read digit by digit with positions, lengths and two mutable loops. A fold reimplements distinct, and check needs a failwith for an impossible case."
+  },
+  {
+    "task": "47-design-expenses",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Mutable state",
+    "reason": "Together, check and convert fill four mutable lists and a HashSet where map, filter and distinct are enough. The code that reads the amounts repeats the same check in two branches."
+  },
+  {
+    "task": "47-design-expenses",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Redundancy",
+    "reason": "check reads amounts and currencies twice, first for the problems, then for the values. The second pass needs failwith for cases that have already been ruled out."
+  },
+  {
+    "task": "47-design-expenses",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Redundancy",
+    "reason": "check reads account, amounts and currencies twice: first for the problems, then for the values. The second pass needs three invalidArg calls for cases that the first one has already ruled out."
+  },
+  {
+    "task": "47-design-expenses",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Checked by the compiler",
+    "reason": "The types for checked and converted reports are public, so any file can build them itself. The pattern for the currency appears twice, and each amount is read twice."
+  },
+  {
+    "task": "47-design-expenses",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "check appends to the end of lists in a fold with a tuple and first converts each result into a problem list and an option. The check of the digits before the decimal point appears twice in parseAmount."
+  },
+  {
+    "task": "47-design-expenses",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "The steps and types are clear. The check for digits is written out four times, and check collects its results in a fold with a tuple that appends to the end of lists."
+  },
+  {
+    "task": "47-design-expenses",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Four classes with static methods, plus functions that only forward to them. Private unions or records do the same without hand-written equality and ordering."
+  },
+  {
+    "task": "47-design-expenses",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Checked by the compiler",
+    "reason": "Checked and converted reports are public records, so any file can build them and bypass check. In addition, List.map fills a problem list as a side effect, and Option.get relies on it."
+  },
+  {
+    "task": "48-design-parts",
+    "llm": "mistral-5-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "assemble contains validation, adding up the quantities, cycle detection with its own storage, and adding the entry. The types are well chosen, but none of these steps has a function of its own."
+  },
+  {
+    "task": "48-design-parts",
+    "llm": "mistral-5-flash",
+    "part": "practice",
+    "points": 5,
+    "criterion": null,
+    "reason": "The catalog is closed to the outside, and Bought and Assembled are mutually exclusive. mergeComponents, findCycle and cost each have one job, and assemble only runs the checks one after another."
+  },
+  {
+    "task": "48-design-parts",
+    "llm": "mistral-5-nano",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "assemble validates, combines quantities, searches for cycles and stores the result in one long, deeply nested function. The search is not a separate part and checks for visited parts in three places."
+  },
+  {
+    "task": "48-design-parts",
+    "llm": "mistral-5-nano",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "The catalog is closed to the outside, and findPath is short. But validation, combining the quantities and cycle detection are all inside assemble and cannot be understood individually."
+  },
+  {
+    "task": "48-design-parts",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Checked by the compiler",
+    "reason": "Purchased and assembled are just called Choice1Of2 and Choice2Of2, so readers have to remember what they mean. assemble also mixes validation, adding up the quantities, cycle detection and storing in one block."
+  },
+  {
+    "task": "48-design-parts",
+    "llm": "deepseek-v4.1-flash-1214",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Appropriate complexity",
+    "reason": "combine and findCyclePath are separate functions, and the catalog is closed. But the search writes out List.tryPick as a loop twice and then has to reverse the path to shorten it."
+  },
+  {
+    "task": "48-design-parts",
+    "llm": "glm-5.3-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Checked by the compiler",
+    "reason": "The record Catalog is public, so any other file can build a catalog with a cycle or a missing part. The way the code is split up, with findCycle as a separate function, is decent, however."
+  },
+  {
+    "task": "48-design-parts",
+    "llm": "glm-5.3-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Decomposition",
+    "reason": "assemble contains validation, search and combining, deeply nested with visit, segment and loop. The search maintains path, onPath and done_ side by side, and one List.map changes nothing at all."
+  },
+  {
+    "task": "48-design-parts",
+    "llm": "muse-glimmer-1.5",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Decomposition",
+    "reason": "assemble contains validation, breadth-first search and storing, deeply nested inside each other. The search works with HashSet, Dictionary, Queue and a mutable variable for the match, and it needs comments to be understood."
+  },
+  {
+    "task": "48-design-parts",
+    "llm": "muse-glimmer-1.5",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "The catalog is closed to the outside. But assemble validates, combines and searches for cycles in one function, and the search goes through a list with mutable and an index where List.tryPick is enough."
+  },
+  {
+    "task": "48-design-parts",
+    "llm": "qwen4-35b-a3b",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Checked by the compiler",
+    "reason": "Prices and parts lists are stored in two separate maps. A part can therefore be purchased and assembled at the same time, and every function has to reconcile the two maps by hand. A union rules this out."
+  },
+  {
+    "task": "48-design-parts",
+    "llm": "qwen4-35b-a3b",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Checked by the compiler",
+    "reason": "Search, combining and cost are separate functions. But the constructor of Catalog is only internal, so other files in the project can build a catalog with a cycle or a missing part."
+  }
+]

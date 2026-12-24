@@ -1,0 +1,55 @@
+module Solution
+
+open System.Globalization
+
+type AcceptedRepair = private AcceptedRepair of device: string
+
+type QuotedRepair = private QuotedRepair of device: string * price: decimal
+
+type ApprovedRepair = private ApprovedRepair of device: string * price: decimal
+
+type DeclinedRepair = private DeclinedRepair of device: string * price: decimal * reason: string
+
+type FinishedRepair = private FinishedRepair of device: string * price: decimal * note: string
+
+type Repair =
+    | Accepted of AcceptedRepair
+    | Quoted of QuotedRepair
+    | Approved of ApprovedRepair
+    | Declined of DeclinedRepair
+    | Finished of FinishedRepair
+
+module Repair =
+    let accept (device: string) : AcceptedRepair =
+        AcceptedRepair device
+
+    let quote (price: decimal) (AcceptedRepair device) : QuotedRepair =
+        QuotedRepair(device, price)
+
+    let approve (QuotedRepair(device, price)) : ApprovedRepair =
+        ApprovedRepair(device, price)
+
+    let decline (reason: string) (QuotedRepair(device, price)) : DeclinedRepair =
+        DeclinedRepair(device, price, reason)
+
+    let finish (note: string) (ApprovedRepair(device, price)) : FinishedRepair =
+        FinishedRepair(device, price, note)
+
+    let invoice (FinishedRepair(_, price, _)) : decimal =
+        price
+
+    let private formatPrice (price: decimal) =
+        price.ToString("F2", CultureInfo.InvariantCulture)
+
+    let describe (repair: Repair) : string =
+        match repair with
+        | Accepted(AcceptedRepair device) ->
+            $"{device}: accepted"
+        | Quoted(QuotedRepair(device, price)) ->
+            $"{device}: quoted {formatPrice price}"
+        | Approved(ApprovedRepair(device, price)) ->
+            $"{device}: approved {formatPrice price}"
+        | Declined(DeclinedRepair(device, price, reason)) ->
+            $"{device}: declined {formatPrice price}, {reason}"
+        | Finished(FinishedRepair(device, price, note)) ->
+            $"{device}: finished {formatPrice price}, {note}"

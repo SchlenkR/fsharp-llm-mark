@@ -1,0 +1,6 @@
+node_modules/
+runs/
+**/bin/
+**/obj/
+.env
+.DS_Store

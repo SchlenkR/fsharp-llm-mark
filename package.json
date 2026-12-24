@@ -1,0 +1,10 @@
+{
+    "name": "fsharp-llm-mark",
+    "description": "How well do LLMs know F#? 24 tasks, one test program each.",
+    "private": true,
+    "type": "module",
+    "license": "MIT",
+    "engines": { "node": ">=22.19.0" },
+    "scripts": { "test": "node --test model.test.mjs" },
+    "dependencies": { "@schlenkr/ragents": "0.1.94" }
+}

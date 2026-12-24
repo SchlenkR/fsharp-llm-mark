@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "FSharp.Core": {
+        "type": "Direct",
+        "requested": "[10.1.403, )",
+        "resolved": "10.1.403",
+        "contentHash": "WY57Ld2WYJrpVAX6SPrwgDCWPnDB5GIpGzP9zr6JfKKCa9b3ixSuGq9qkyQvwxaYZYwXQyf5BIW5qY0uJDyeRw=="
+      },
+      "Argu": {
+        "type": "Transitive",
+        "resolved": "6.2.5",
+        "contentHash": "68vfXYZCcyTFtC11Z26+S4cSyEPiUJ8PL+iGuYpIbCsH+TN27bIxV/QczHXus/+iSCOfjMJsBffBC90mlzKXrw==",
+        "dependencies": {
+          "FSharp.Core": "6.0.0",
+          "System.Configuration.ConfigurationManager": "4.4.0"
+        }
+      },
+      "FParsec": {
+        "type": "Transitive",
+        "resolved": "1.1.1",
+        "contentHash": "Wdjf/gCNLEwd+0nUCDh9jAIIcKGwfhRramySTnTcVVgNC6i4Vp5aJklUJJfvFkEZMYNZEDGcI8pCa36/TmwmSg==",
+        "dependencies": {
+          "FSharp.Core": "4.3.4"
+        }
+      },
+      "FsCheck": {
+        "type": "Transitive",
+        "resolved": "3.6.0",
+        "contentHash": "XjZ5sWf/QKLqB9aMKG7FvrT/8Ak2fPo0ygRstindBWZWU8P3EcmvYJ5UkX0daIL4+bZeaiD9ThkftGlIx3ZewQ==",
+        "dependencies": {
+          "FSharp.Core": "5.0.2"
+        }
+      },
+      "FSharp.Data": {
+        "type": "Transitive",
+        "resolved": "8.2.0",
+        "contentHash": "U9ymmHeGVsRtKu46UNq6dS4wl3Y/0TpzHx5i0mNhzsX/eY0FTblFq1zrOLcuuRNJAbsznwZcnKzOQKkyHxp8fA==",
+        "dependencies": {
+          "FSharp.Core": "6.0.1",
+          "FSharp.Data.Csv.Core": "8.2.0",
+          "FSharp.Data.Html.Core": "8.2.0",
+          "FSharp.Data.Http": "8.2.0",
+          "FSharp.Data.Json.Core": "8.2.0",
+          "FSharp.Data.Runtime.Utilities": "8.2.0",
+          "FSharp.Data.WorldBank.Core": "8.2.0",
+          "FSharp.Data.Xml.Core": "8.2.0"
+        }
+      },
+      "FSharp.Data.Csv.Core": {
+        "type": "Transitive",
+        "resolved": "8.2.0",
+        "contentHash": "uaKCBXsYLbs/Am+1ejKw7y1wLhXvMGnWvUaq/h191Z3mwFG6CsvvIR7hvOMFV99wdjZncwuT6LpqiEugqZPsfg==",
+        "dependencies": {
+          "FSharp.Core": "6.0.1",
+          "FSharp.Data.Runtime.Utilities": "8.2.0"
+        }
+      },
+      "FSharp.Data.Html.Core": {
+        "type": "Transitive",
+        "resolved": "8.2.0",
+        "contentHash": "EyJWmESchSldK+5By3/sOyCzAJ5g86w616S9gRVYL+vOpy4fWsXBssxrDgJHv/5srof0rqG2uIHiMH5o19KgGw==",
+        "dependencies": {
+          "FSharp.Core": "6.0.1",
+          "FSharp.Data.Csv.Core": "8.2.0",
+          "FSharp.Data.Json.Core": "8.2.0",
+          "FSharp.Data.Runtime.Utilities": "8.2.0"
+        }
+      },
+      "FSharp.Data.Http": {
+        "type": "Transitive",
+        "resolved": "8.2.0",
+        "contentHash": "J5Q1BKJ6uBQo8xJSOD+xyflvx6EUB0QYv76t201iYD9YH7gYpApSsXqmbjtDDhhygeLgjO00uDJtiECiGVqzTg==",
+        "dependencies": {
+          "FSharp.Core": "6.0.1"
+        }
+      },
+      "FSharp.Data.Json.Core": {
+        "type": "Transitive",
+        "resolved": "8.2.0",
+        "contentHash": "Cw2DJD+RKDcyiSCTFQkIFu2lvALSsAzFV/+c60uyvVyCEAQ7AioYhnMnbzFe8taVTKVDKoOAW2AGyHJhgwGviA==",
+        "dependencies": {
+          "FSharp.Core": "6.0.1",
+          "FSharp.Data.Http": "8.2.0",
+          "FSharp.Data.Runtime.Utilities": "8.2.0"
+        }
+      },
+      "FSharp.Data.Runtime.Utilities": {
+        "type": "Transitive",
+        "resolved": "8.2.0",
+        "contentHash": "b0xcKONOvdIq2sHavwIWlSUDYnHqM95R/hDH844xP3LJYjHxsJRwNC+14J9WLLm/sier5SxEj+KXHcZo3cL9aw==",
+        "dependencies": {
+          "FSharp.Core": "6.0.1",
+          "FSharp.Data.Http": "8.2.0"
+        }
+      },
+      "FSharp.Data.WorldBank.Core": {
+        "type": "Transitive",
+        "resolved": "8.2.0",
+        "contentHash": "0yp6cn7jthBZ5igrInDNiL/x5WhjgwCly6DLEy0mPQF4Ey2Fa0gVZcRc5CwWfgeO8cAStpZZomATNzBdY6dqFQ==",
+        "dependencies": {
+          "FSharp.Core": "6.0.1",
+          "FSharp.Data.Http": "8.2.0",
+          "FSharp.Data.Json.Core": "8.2.0",
+          "FSharp.Data.Runtime.Utilities": "8.2.0"
+        }
+      },
+      "FSharp.Data.Xml.Core": {
+        "type": "Transitive",
+        "resolved": "8.2.0",
+        "contentHash": "ku/wFCH4/N+XBVZUlSYwFAT/dCj0tj+e/f4wSzgLWiGzF8t/EhM5PHwHRIX7GhQxGSamuSYVlT4D/QW/TPCDZw==",
+        "dependencies": {
+          "FSharp.Core": "6.0.1",
+          "FSharp.Data.Http": "8.2.0",
+          "FSharp.Data.Json.Core": "8.2.0",
+          "FSharp.Data.Runtime.Utilities": "8.2.0"
+        }
+      },
+      "FSharp.SystemTextJson": {
+        "type": "Transitive",
+        "resolved": "1.3.13",
+        "contentHash": "znp8odpdkVGKVX0AvbhiXdmeMi0KJ+A4AyAQWSkfAEAe4Z4clRE+rVhrLnAGrFD1VEIUX2lsQ4o84ywpWZUSGw==",
+        "dependencies": {
+          "FSharp.Core": "4.7.0"
+        }
+      },
+      "FsHttp": {
+        "type": "Transitive",
+        "resolved": "15.0.3",
+        "contentHash": "KCw9GFCi/M0VNJIQIvvf4VRMrzfMnBSPOS94xUi4aUZIrDkJGMP9MaIYppguA9v1QmT06buC7KorhpfPmVm4UA==",
+        "dependencies": {
+          "FSharp.Core": "5.0.2"
+        }
+      },
+      "Giraffe": {
+        "type": "Transitive",
+        "resolved": "7.0.2",
+        "contentHash": "AwUqNORb9OmsqIGTAmbQtZBHoWz0yxACHA/xJqby3usUaqBUmrcz5dflVzPWUvqkulWPntwdRkQlzdt9zeEr6Q==",
+        "dependencies": {
+          "FSharp.Core": "6.0.0",
+          "FSharp.SystemTextJson": "1.3.13",
+          "Giraffe.ViewEngine": "1.4.0",
+          "Microsoft.IO.RecyclableMemoryStream": "3.0.1"
+        }
+      },
+      "Giraffe.ViewEngine": {
+        "type": "Transitive",
+        "resolved": "1.4.0",
+        "contentHash": "gWzlp8KGDLaPHMm/xGzfLT1e9wZaJhBKhEuMsPRBSn7wAMkSgMcaqJlWl8mFGCcOOx0r9UyDJvCJJQyljYmo+g==",
+        "dependencies": {
+          "FSharp.Core": "5.0.0"
+        }
+      },
+      "Microsoft.IO.RecyclableMemoryStream": {
+        "type": "Transitive",
+        "resolved": "3.0.1",
+        "contentHash": "s/s20YTVY9r9TPfTrN5g8zPF1YhwxyqO6PxUkrYTGI2B+OGPe9AdajWZrLhFqXIvqIW23fnUE4+ztrUWNU1+9g=="
+      },
+      "Oneiro.Giraffe.ViewEngine.Htmx": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "CQIBTrSU677+wluAfYslW0fxiIZi8LzRTyFCTl/+TY9O0oO0RHxRw+G+aRhbht7nAllQ9f1K6I9INJr8G86OOg==",
+        "dependencies": {
+          "FSharp.Core": "9.0.300",
+          "Giraffe": "7.0.2",
+          "Giraffe.ViewEngine": "1.4.0"
+        }
+      },
+      "System.Configuration.ConfigurationManager": {
+        "type": "Transitive",
+        "resolved": "4.4.0",
+        "contentHash": "gWwQv/Ug1qWJmHCmN17nAbxJYmQBM/E94QxKLksvUiiKB1Ld3Sc/eK1lgmbSjDFxkQhVuayI/cGFZhpBSodLrg==",
+        "dependencies": {
+          "System.Security.Cryptography.ProtectedData": "4.4.0"
+        }
+      },
+      "System.Security.Cryptography.ProtectedData": {
+        "type": "Transitive",
+        "resolved": "4.4.0",
+        "contentHash": "cJV7ScGW7EhatRsjehfvvYVBvtiSMKgN8bOVI0bQhnF5bU7vnHVIsH49Kva7i7GWaWYvmEzkYVk1TC+gZYBEog=="
+      },
+      "solution": {
+        "type": "Project",
+        "dependencies": {
+          "Argu": "[6.2.5, )",
+          "FParsec": "[1.1.1, )",
+          "FSharp.Core": "[10.1.403, )",
+          "FSharp.Data": "[8.2.0, )",
+          "FsCheck": "[3.6.0, )",
+          "FsHttp": "[15.0.3, )",
+          "Oneiro.Giraffe.ViewEngine.Htmx": "[1.0.0, )"
+        }
+      }
+    }
+  }
+}
