@@ -49,6 +49,22 @@
   },
   {
     "task": "25-app-sheet",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 0,
+    "criterion": null,
+    "reason": "The answer contains no code."
+  },
+  {
+    "task": "25-app-sheet",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "The sheet is an immutable Map. But numbers are read and added with custom overflow checks and bit masks, cells are bare indexes, and execute only checks for null and calls executeNonNull."
+  },
+  {
+    "task": "25-app-sheet",
     "llm": "glm-5.3-flash",
     "part": "knowledge",
     "points": 2,
@@ -142,6 +158,22 @@
     "points": 4,
     "criterion": "Checked by the compiler",
     "reason": "Each command has small pure functions, and UNDO uses the old state. But ship gets the order with Map.find and relies on execute having checked it beforehand."
+  },
+  {
+    "task": "26-app-warehouse",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 0,
+    "criterion": null,
+    "reason": "The answer contains no code."
+  },
+  {
+    "task": "26-app-warehouse",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "UNDO reverses every change by hand in four long branches instead of keeping the old state. Reserved quantities are stored twice, in Items and Orders, and parseCount reads digit by digit."
   },
   {
     "task": "26-app-warehouse",
@@ -241,6 +273,22 @@
   },
   {
     "task": "27-core-merge",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Mutable state",
+    "reason": "sortedKeys and addOption are small, clear helpers. But the loop in mergeGroup fills a mutable Map and a ResizeArray; one result per name followed by List.collect would do without them."
+  },
+  {
+    "task": "27-core-merge",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Decomposition",
+    "reason": "The rules read well as a match, one below the other. But they sit in the lambda of List.fold, which also carries the Map and the list of conflicts, and the conflicts are reversed several times."
+  },
+  {
+    "task": "27-core-merge",
     "llm": "glm-5.3-flash",
     "part": "knowledge",
     "points": 4,
@@ -334,6 +382,22 @@
     "points": 4,
     "criterion": "Redundancy",
     "reason": "formatChild keeps the rule for parentheses in one place for three operators. For the base of a power, the output of numbers and variables is written a second time."
+  },
+  {
+    "task": "28-core-derive",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "simplify converts subtrees into polynomials with bigint and upper limits and back again, although only a few simplification rules are required. These rules also appear twice, before and after the descent."
+  },
+  {
+    "task": "28-core-derive",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Redundancy",
+    "reason": "simplify checks 0 and 1 before and after simplifying the parts, and derivative simplifies once more itself. In format the rule for parentheses appears five times, and intPow rebuilds the existing pown."
   },
   {
     "task": "28-core-derive",
@@ -433,6 +497,22 @@
   },
   {
     "task": "29-core-vectors",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 5,
+    "criterion": null,
+    "reason": "A record with two operators plus two short functions. The square root works directly with the unit, and the zero vector has its own name in total."
+  },
+  {
+    "task": "29-core-vectors",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 5,
+    "criterion": null,
+    "reason": "The record, two operators, length and total each have one clear job, and the compiler checks all units. Only the inline on the multiplication operator is superfluous."
+  },
+  {
+    "task": "29-core-vectors",
     "llm": "glm-5.3-flash",
     "part": "knowledge",
     "points": 1,
@@ -526,6 +606,22 @@
     "points": 3,
     "criterion": "Clarity",
     "reason": "A Map holds the open visits, and the process is short. But the visits are tuples of three and four values without names, and the conversion to Visit is duplicated."
+  },
+  {
+    "task": "30-core-visits",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Mutable state",
+    "reason": "Open visits are kept in both a Dictionary and a SortedSet and have mutable fields. Because Deadline determines the order, every visit has to be removed before a change and added again afterwards."
+  },
+  {
+    "task": "30-core-visits",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "A hand-written enumerator with eleven mutable fields, its own phase and its own Dispose. A seq block with use does all of this, and the code that emits the last visits also appears twice."
   },
   {
     "task": "30-core-visits",
@@ -625,6 +721,22 @@
   },
   {
     "task": "31-core-parallel",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Eleven mutable variables, two nested locks and four functions calling each other in a circle control the flow. The long stop condition appears five times; Async.Parallel with a limit saves most of it."
+  },
+  {
+    "task": "31-core-parallel",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Three unions name the outcomes, two of them say almost the same. A MailboxProcessor, a lock and eight mutable variables control the flow together, all in one deeply nested function."
+  },
+  {
+    "task": "31-core-parallel",
     "llm": "glm-5.3-flash",
     "part": "knowledge",
     "points": 1,
@@ -718,6 +830,22 @@
     "points": 2,
     "criterion": "Appropriate complexity",
     "reason": "A custom wrapper for keys, a record with only one field, a Result inside the task and hand-built waiting with cancellation. On top of that, get does lookup, start and cleanup in one. WaitAsync makes much of this unnecessary."
+  },
+  {
+    "task": "32-core-loader",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Three classes and a custom result type for one cache: Key wraps the key, Entry starts through a flag and removes itself from the Dictionary. One Lazy with a Task replaces most of it."
+  },
+  {
+    "task": "32-core-loader",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "A class, a record Key around every key and a loop with TryAdd where GetOrAdd with Lazy is enough. The code does not say what Key is for, and GetOrStart receives the key twice."
   },
   {
     "task": "32-core-loader",
@@ -817,6 +945,22 @@
   },
   {
     "task": "33-lib-upload",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Percent encoding, query and Content-Disposition are built by hand with StringBuilder, byte values and substitute names, including try/with. Uri.EscapeDataString and the building blocks of FsHttp do this."
+  },
+  {
+    "task": "33-lib-upload",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Appropriate complexity",
+    "reason": "The request reads from top to bottom, and the rule for the key stands on its own. The return type IToRequest is unnecessary and forces a cast in both branches."
+  },
+  {
+    "task": "33-lib-upload",
     "llm": "glm-5.3-flash",
     "part": "knowledge",
     "points": 3,
@@ -910,6 +1054,22 @@
     "points": 4,
     "criterion": "Redundancy",
     "reason": "The cells appear only once, in rowCells, which is a good separation. However, contactRow and nextPageRow both build the tr with the id themselves. One row function with extra attributes would be enough."
+  },
+  {
+    "task": "34-lib-contacts",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "safeString checks for null four times although the types already express missing values with option. All attributes are written by hand as text instead of using _hxGet or _id, while the rows themselves are well separated."
+  },
+  {
+    "task": "34-lib-contacts",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "To find the last row, contactRows reverses the list twice and then handles cases that cannot occur. The empty row, loading more and the counter all sit in the same function."
   },
   {
     "task": "34-lib-contacts",
@@ -1009,6 +1169,22 @@
   },
   {
     "task": "35-lib-stations",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Decomposition",
+    "reason": "Everything sits in one fold with match, try, match and if nested inside each other. The outer try also wraps the function's own check, and InvalidStation is created in three places."
+  },
+  {
+    "task": "35-lib-stations",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Decomposition",
+    "reason": "Reading, checking and collecting sit in one function with a loop over the index. Name, Online and Height each have their own try, and for Height the error disappears silently."
+  },
+  {
+    "task": "35-lib-stations",
     "llm": "glm-5.3-flash",
     "part": "knowledge",
     "points": 3,
@@ -1102,6 +1278,22 @@
     "points": 4,
     "criterion": "Redundancy",
     "reason": "Types and conversion are clearly separated. Two catch branches return the same text, and the case without a command is handled again by hand despite RequireSubcommand."
+  },
+  {
+    "task": "36-lib-images",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "The files are split into First_File and Remaining_Files and put together again. Instead of using GetSubCommand, parse queries the commands in nested steps, and there are three ways of handling exceptions."
+  },
+  {
+    "task": "36-lib-images",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Appropriate complexity",
+    "reason": "Argu does all the checks and parse stays short. Comparing with lists from GetAllResults needs a fallback case that GetSubCommand would avoid, and the types are chained with and for no reason."
   },
   {
     "task": "36-lib-images",
@@ -1201,6 +1393,22 @@
   },
   {
     "task": "37-lib-filter",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "The grammar consists of small named parsers. But chainLeft rebuilds chainl1 by hand, comparison nests three lambdas, and the choice of operator is duplicated for numbers and texts."
+  },
+  {
+    "task": "37-lib-filter",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Field name, keyword, number and text are read character by character with StringBuilder, mutable and a status of 0, 1 or 2, although FParsec provides this. The choice of operator appears twice."
+  },
+  {
+    "task": "37-lib-filter",
     "llm": "glm-5.3-flash",
     "part": "knowledge",
     "points": 2,
@@ -1294,6 +1502,22 @@
     "points": 3,
     "criterion": "Mutable state",
     "reason": "The rules have their own named functions. Two of them, however, work with bool arrays, mutable flags and nested loops, where Set and List.pairwise say the same in a few lines."
+  },
+  {
+    "task": "38-lib-periods",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Fifteen generators, custom shuffling and 18 fixed lists produce what two short generators can do. Violated rules are reported by a long chain of if and failwithf instead of labels."
+  },
+  {
+    "task": "38-lib-periods",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "Every rule has a named function and its own text. But there are 21 fixed example lists next to two generators, and the check of the days first clips the ranges and then checks the rest separately."
   },
   {
     "task": "38-lib-periods",
@@ -1393,6 +1617,22 @@
   },
   {
     "task": "39-ce-deployment",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 1,
+    "criterion": "Checked by the compiler",
+    "reason": "Every entry is a fake service that only a secret text in its name identifies as region, image, port or env. A separate type is missing, and both builders repeat all methods."
+  },
+  {
+    "task": "39-ce-deployment",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Checked by the compiler",
+    "reason": "yield! accepts any sequence and checks the entries only at run time with box and failwith. A service inside a service block disappears silently, and both builders repeat the same methods."
+  },
+  {
+    "task": "39-ce-deployment",
     "llm": "glm-5.3-flash",
     "part": "knowledge",
     "points": 2,
@@ -1486,6 +1726,22 @@
     "points": 3,
     "criterion": "Mutable state",
     "reason": "The builder is clean and evaluates later steps only when needed. However, the function each keeps four mutable variables, including the flag failed, and repeats the code for the path instead of using field."
+  },
+  {
+    "task": "40-ce-form",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 1,
+    "criterion": "Appropriate complexity",
+    "reason": "There is a separate Bind for every number of and!, up to 20 checks, plus four variants of Combine. One MergeSources for two checks replaces almost the whole file."
+  },
+  {
+    "task": "40-ce-form",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Appropriate complexity",
+    "reason": "each uses field for the position, so the path rule appears only once. The recursion with four parameters is a little elaborate for this, and BindReturn repeats Bind without being needed."
   },
   {
     "task": "40-ce-form",
@@ -1585,6 +1841,22 @@
   },
   {
     "task": "41-ce-table",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "Every operation is one call to LINQ or Seq. But the class Table only wraps a sequence and has to be wrapped and unwrapped everywhere, and Bind repeats For."
+  },
+  {
+    "task": "41-ce-table",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "groupBy is rebuilt with a Dictionary, a second list and a custom key type KeyBox. More than 200 lines of self-tests including timing are part of the solution and run when the module loads."
+  },
+  {
+    "task": "41-ce-table",
     "llm": "glm-5.3-flash",
     "part": "knowledge",
     "points": 2,
@@ -1678,6 +1950,22 @@
     "points": 3,
     "criterion": "Appropriate complexity",
     "reason": "Source separates the three sources cleanly. The task does not require loops, TryWith, TryFinally or an empty Run, and For and While contain the same error logic with a mutable flag."
+  },
+  {
+    "task": "42-ce-async-result",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Three builders that inherit from each other serve only to order the overloads of Bind. One Bind even passes on the whole Result, and Run, TryWith and TryFinally are not required."
+  },
+  {
+    "task": "42-ce-async-result",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "Source converts the sources, Bind and Using are clear. The task does not ask for MergeSources, BindReturn, loops or exception handling, and For and While contain the same error logic."
   },
   {
     "task": "42-ce-async-result",
@@ -1777,6 +2065,22 @@
   },
   {
     "task": "43-ce-flow",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 1,
+    "criterion": "Appropriate complexity",
+    "reason": "let! binds a node instead of a value. This requires a graph of obj values with cloning, 28 overloads for operators and 13 for Return, and any other function on values remains unsupported."
+  },
+  {
+    "task": "43-ce-flow",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "Every flow is an object with Step and Dispose, although there is nothing to dispose of. Loops, Using and exception handling are not required, and the values are stored as obj in a Dictionary."
+  },
+  {
+    "task": "43-ce-flow",
     "llm": "glm-5.3-flash",
     "part": "knowledge",
     "points": 2,
@@ -1870,6 +2174,22 @@
     "points": 3,
     "criterion": "Redundancy",
     "reason": "runWithStack and undoTo are clear, small functions. But For and While contain the same error logic with two mutable flags each, and Combine repeats Bind."
+  },
+  {
+    "task": "44-ce-saga",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 1,
+    "criterion": "Appropriate complexity",
+    "reason": "A custom interpreter with nodes, frames and obj values replaces simple functions. run is one long function that controls everything through mutable flags such as hasValue and finished."
+  },
+  {
+    "task": "44-ce-saga",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Redundancy",
+    "reason": "The immutable undo list is a good idea. But bind, forLoop, whileLoop and tryWith each undo on their own with almost the same code instead of doing it once in run and tryWith."
   },
   {
     "task": "44-ce-saga",
@@ -1969,6 +2289,22 @@
   },
   {
     "task": "45-design-repair",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 4,
+    "criterion": "Clarity",
+    "reason": "Every state wraps the previous one, so device and price appear only once. describe therefore has to unpack up to four nested constructors and reads the price separately in four branches."
+  },
+  {
+    "task": "45-design-repair",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 4,
+    "criterion": "Redundancy",
+    "reason": "Five private records clearly define the permitted steps. But device and price have a different name in every type, such as QuotedPrice and ApprovedPrice, and every step copies them field by field."
+  },
+  {
+    "task": "45-design-repair",
     "llm": "glm-5.3-flash",
     "part": "knowledge",
     "points": 2,
@@ -2062,6 +2398,22 @@
     "points": 3,
     "criterion": "Redundancy",
     "reason": "Return and HandOver check the borrower with the same block twice. Available is written as Some None in the code, which has to be explained by a comment on the type."
+  },
+  {
+    "task": "46-design-cameras",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "evolve distinguishes three old states per event although one Map.add is enough, and silently ignores unknown cameras. The return check is duplicated in Return and HandOver."
+  },
+  {
+    "task": "46-design-cameras",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Redundancy",
+    "reason": "Available and OnLoanTo name the state clearly, and evolve is short. But Return and HandOver contain the same return check with four outcomes, only the events at the end differ."
   },
   {
     "task": "46-design-cameras",
@@ -2161,6 +2513,22 @@
   },
   {
     "task": "47-design-expenses",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "parseAmount works digit by digit with positions and mutable loops. check collects in a recursion with reversed lists, and collectUnknown rebuilds distinct and filter by hand."
+  },
+  {
+    "task": "47-design-expenses",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 3,
+    "criterion": "Appropriate complexity",
+    "reason": "The types are closed and the steps are clearly separated. But check splits every result into a list of problems and an option, evaluates the account twice and needs an Error branch that never occurs."
+  },
+  {
+    "task": "47-design-expenses",
     "llm": "glm-5.3-flash",
     "part": "knowledge",
     "points": 2,
@@ -2254,6 +2622,22 @@
     "points": 4,
     "criterion": "Appropriate complexity",
     "reason": "combine and findCyclePath are separate functions, and the catalog is closed. But the search writes out List.tryPick as a loop twice and then has to reverse the path to shorten it."
+  },
+  {
+    "task": "48-design-parts",
+    "llm": "hy4.1-flash",
+    "part": "knowledge",
+    "points": 2,
+    "criterion": "Appropriate complexity",
+    "reason": "The cycle search and cost manage their own stacks in while loops, cost even with tuples of four values that are constantly removed and put back. The search state is stored as 1 and 2 in a Dictionary."
+  },
+  {
+    "task": "48-design-parts",
+    "llm": "hy4.1-flash",
+    "part": "practice",
+    "points": 2,
+    "criterion": "Mutable state",
+    "reason": "The class Frame with a mutable index and subtotal rebuilds recursion by hand. This turns cycleFrom and cost into while loops with mutable switches and the numbers 1 and 2 as the search state."
   },
   {
     "task": "48-design-parts",

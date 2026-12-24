@@ -1,8 +1,8 @@
 # F# LLM-Mark
 
-How well do LLMs know F#? This benchmark gives six LLMs with open weights 24 programming tasks. A test program checks every answer. The website shows all tasks, answers and results: **https://fsharp-bench.pure-state.de/en/**
+How well do LLMs know F#? This benchmark gives seven LLMs with open weights 24 programming tasks. A test program checks every answer. The website shows all tasks, answers and results: **https://fsharp-bench.pure-state.de/en/**
 
-This repository contains what is needed to retrace the results: the tasks and test programs, the prompts, all 288 answers with their results, and the program that runs the benchmark.
+This repository contains what is needed to retrace the results: the tasks and test programs, the prompts, all 336 answers with their results, and the program that runs the benchmark.
 
 ## Results
 
@@ -10,6 +10,7 @@ This repository contains what is needed to retrace the results: the tasks and te
 |---|---:|---:|---:|---:|
 | DeepSeek V4.1 Flash 1214 | 14 of 24 | 2.8 | 23 of 24 | 3.2 |
 | Mistral 5 Flash | 12 of 24 | 3.1 | 22 of 24 | 3.7 |
+| Hy4.1 flash | 7 of 24 | 2.3 | 21 of 24 | 2.8 |
 | Mistral 5 Nano | 3 of 24 | 3.0 | 20 of 24 | 3.3 |
 | Muse Glimmer 1.5 | 2 of 24 | 2.7 | 21 of 24 | 3.1 |
 | Qwen4 35B A3B | 2 of 24 | 2.8 | 19 of 24 | 3.0 |
@@ -67,7 +68,7 @@ node bench.mjs check --cases 37
 node bench.mjs check --jobs 4
 ```
 
-The first command checks one task, the second one all 288 answers. `node bench.mjs prompts --cases 37` prints exactly what an LLM gets, and `node bench.mjs test` checks the reference solutions and the deliberately wrong ones.
+The first command checks one task, the second one all 336 answers. `node bench.mjs prompts --cases 37` prints exactly what an LLM gets, and `node bench.mjs test` checks the reference solutions and the deliberately wrong ones.
 
 ## Testing another LLM
 
@@ -81,7 +82,7 @@ At the end, the command prints the call that shows the report. `--cases 27,37` l
 
 `--max-tokens` limits each reply of the LLM. In Practice, a task also ends after 2,000,000 tokens in total.
 
-The published answers were generated on 22 and 23 December 2026 with temperature 0, `--effort low` and `--max-tokens 393216`. Without these options, the server decides about the effort and a reply is limited to 65,536 tokens. [RAgents](https://www.npmjs.com/package/@schlenkr/ragents) sends the requests and runs the tools the LLM calls, version 0.1.94 for the published answers and version 0.1.132 for new ones. The `overrides` in `package.json` replace a dependency with a version without known vulnerabilities.
+The published answers were generated on 22, 23 and 24 December 2026 with temperature 0, `--effort low` and `--max-tokens 393216`. For Hy4.1 flash, at most 131,072 tokens per reply were available. Without these options, the server decides about the effort and a reply is limited to 65,536 tokens. [RAgents](https://www.npmjs.com/package/@schlenkr/ragents) sends the requests and runs the tools the LLM calls, version 0.1.94 for the published answers and version 0.1.132 for new ones. The `overrides` in `package.json` replace a dependency with a version without known vulnerabilities.
 
 ## Limits
 
