@@ -6,17 +6,6 @@
     "license": "MIT",
     "engines": { "node": ">=22.19.0" },
     "scripts": { "test": "node --test model.test.mjs" },
-    "dependencies": { "@schlenkr/ragents": "0.1.94" },
-    "overrides": {
-        "@modelcontextprotocol/client": "2.6.0",
-        "cross-spawn": "7.1.2",
-        "dompurify": "3.5.1",
-        "eslint": "10.16.0",
-        "handlebars": "4.7.10",
-        "minimatch": "11.0.19",
-        "tar": "8.1.9",
-        "typescript-eslint": "8.76.0",
-        "ws": "8.23.4",
-        "zod": "4.6.7"
-    }
+    "dependencies": { "@schlenkr/ragents": "0.1.132" },
+    "overrides": { "zod": "4.6.7" }
 }
