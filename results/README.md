@@ -9,7 +9,7 @@
 | steps | Replies of the LLM. Always 1 in Knowledge |
 | tokens_written | All tokens the LLM produced, including reasoning |
 | tokens_reasoning | The part of it spent on reasoning, as reported by the server |
-| seconds | Time the LLM needed for its replies, without builds and tests. Several answers were generated at the same time, so some times are slightly too long |
+| seconds | Time including builds and tests, calculated for a Mac Studio M5 Ultra with 256 GB: reading the prompt and writing the tokens at the speed of the LLM in oMLX, plus the measured time of builds and tests |
 | points | Grade for the structure of the code, 0 to 5, see [grading](../grading/README.md) |
 
 | Result | Meaning |

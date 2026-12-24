@@ -3,11 +3,6 @@ import { caseName } from './cases.mjs'
 
 const row = cells => `| ${cells.join(' | ')} |`
 const table = (names, rows) => [row(names), row(names.map((_, index) => index ? '---:' : '---')), ...rows.map(row)].join('\n')
-const median = values => {
-    const sorted = values.toSorted((a, b) => a - b)
-    const middle = sorted.length / 2
-    return sorted.length % 2 ? sorted[Math.floor(middle)] : (sorted[middle - 1] + sorted[middle]) / 2
-}
 
 export function report(folder) {
     if (!folder || !existsSync(folder + '/run.json')) throw Error('Supply the folder of a run, for example runs/2026-12-24T12-00-00.000Z')
@@ -18,14 +13,14 @@ export function report(folder) {
     const overview = parts.map(part => {
         const own = answers.filter(it => it.part === part)
         const solved = own.filter(it => it.status === 'pass')
-        const middle = value => solved.length ? Math.round(median(solved.map(value))) : '-'
-        return [part, `${solved.length} of ${own.length}`, middle(it => it.calls.length), middle(it => it.output), middle(it => it.reasoning ?? 0), middle(it => it.ms / 1000)]
+        const average = value => Math.round(own.reduce((total, it) => total + value(it), 0) / own.length)
+        return [part, `${solved.length} of ${own.length}`, average(it => it.calls.length), average(it => it.output), average(it => it.reasoning ?? 0), average(it => it.elapsedMs / 1000)]
     })
     return `# ${model}
 
 ${answers.length} of ${plan.length} answers, reasoning effort ${effort ?? 'left to the server'}, at most ${maxTokens} tokens per answer.
 
-Steps, tokens and seconds are medians over the solved tasks. An LLM that gives up early would otherwise look economical. The time covers the answers of the LLM, not builds and tests.
+Steps, tokens and seconds are averages over all tasks, solved or not. The time includes builds and tests.
 
 ${table(['Part', 'Solved', 'Steps', 'Tokens written', 'of which reasoning', 'Seconds'], overview)}
 
