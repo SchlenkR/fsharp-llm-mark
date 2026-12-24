@@ -9,13 +9,13 @@ import { workspace } from './workspace.mjs'
 const help = `node bench.mjs <command>
 
 list                          all tasks
-prompts [--cases 27,37]       the prompts of both parts
+prompts [--cases 27,37]       the prompts of both modes
 test    [--cases ...]         check the reference solutions and the deliberately wrong ones
 check   [--cases ...]         check the recorded answers again and compare with results/results.csv
 run --url URL --model NAME    run the benchmark against an OpenAI-compatible server
 report runs/RUN               solved tasks, steps, tokens and time
 
-Options of run:   --cases 27,37   --parts knowledge,practice   --repeat 1   --jobs 1
+Options of run:   --cases 27,37   --modes knowledge,practice   --repeat 1   --jobs 1
                   --effort low|medium|high   --max-tokens 65536
 Options of test and check:   --jobs 1
 The environment variable LLM_API_KEY holds the key if the server needs one.`
@@ -23,7 +23,7 @@ The environment variable LLM_API_KEY holds the key if the server needs one.`
 const { positionals: [command, ...rest], values } = parseArgs({
     allowPositionals: true,
     options: {
-        cases: { type: 'string' }, url: { type: 'string' }, model: { type: 'string' }, parts: { type: 'string', default: 'knowledge,practice' },
+        cases: { type: 'string' }, url: { type: 'string' }, model: { type: 'string' }, modes: { type: 'string', default: 'knowledge,practice' },
         repeat: { type: 'string', default: '1' }, jobs: { type: 'string', default: '1' }, effort: { type: 'string' }, 'max-tokens': { type: 'string', default: '65536' }
     }
 })
@@ -48,16 +48,16 @@ function sourceFile(text) {
     return (fence?.[1] ?? tidy).trim().replace(/^`{3}(?:fs|fsharp|f#)?\s*$/gim, '').trim()
 }
 
-async function solve(generate, image, { model, task, part }) {
+async function solve(generate, image, { model, task, mode }) {
     const dir = caseDir(task)
-    const messages = [{ role: 'user', content: taskPrompt(task, part), timestamp: Date.now() }]
-    if (part === 'knowledge') {
-        const answer = await generate(model, systems[part], messages)
+    const messages = [{ role: 'user', content: taskPrompt(task, mode), timestamp: Date.now() }]
+    if (mode === 'knowledge') {
+        const answer = await generate(model, systems[mode], messages)
         const code = sourceFile(answer.text)
         return { ...answer, code, ...await judge(image, dir, code) }
     }
     const { tools, steps, state } = workspace(image, dir)
-    const answer = await generate(model, systems[part], messages, {
+    const answer = await generate(model, systems[mode], messages, {
         tools, finished: () => state.finished, reminder, tokenLimit, compaction, repeated: Math.round(documentation(task).length / 4)
     })
     // Whoever runs out of tokens hands in what the file contains.
@@ -70,15 +70,15 @@ async function inParallel(queue, work) {
 }
 
 async function run() {
-    const parts = values.parts.split(',')
-    if (parts.some(it => !systems[it])) throw Error('Use --parts knowledge,practice or one of them')
+    const modes = values.modes.split(',')
+    if (modes.some(it => !systems[it])) throw Error('Use --modes knowledge,practice or one of them')
     if (!values.url || !values.model) throw Error('Supply --url and --model')
     if (values.effort && !['low', 'medium', 'high'].includes(values.effort)) throw Error('Use --effort low, medium or high')
     const settings = { url: values.url, effort: values.effort, maxTokens: number('max-tokens', 393216) }
     const { generate, version } = await connect({ ...settings, apiKey: process.env.LLM_API_KEY })
     const image = await imageId()
     const plan = Array.from({ length: number('repeat', 100) }, (_, index) => index + 1)
-        .flatMap(round => cases.flatMap(task => parts.map(part => ({ model: values.model, task, part, round }))))
+        .flatMap(round => cases.flatMap(task => modes.map(mode => ({ model: values.model, task, mode, round }))))
 
     const out = 'runs/' + new Date().toISOString().replaceAll(':', '-')
     mkdirSync(out, { recursive: true })
@@ -95,10 +95,10 @@ async function run() {
             writeFileSync(`${out}/${folder}/Solution.fs`, code + '\n')
             save(folder + '/result.json', { ...item, ...result })
             finished++
-            console.log(folder, caseName(item.task), item.part, result.status, `${result.calls.length} steps, ${result.output} tokens, ${Math.round(result.ms / 1000)} s`)
+            console.log(folder, caseName(item.task), item.mode, result.status, `${result.calls.length} steps, ${result.output} tokens, ${Math.round(result.ms / 1000)} s`)
         } catch (error) {
             save(folder + '/error.json', { ...item, message: error.message })
-            console.error(folder, caseName(item.task), item.part, 'incomplete:', error.message)
+            console.error(folder, caseName(item.task), item.mode, 'incomplete:', error.message)
             process.exitCode = 1
             // The address or the name of the LLM is probably wrong.
             if (index === 0 && !finished) process.exit()
@@ -121,7 +121,7 @@ function checkCase(task) {
     const [head, ...rows] = read('results/results.csv').split('\n').map(it => it.split(','))
     const column = name => head.indexOf(name)
     return rows.filter(it => it[column('task')] === caseName(task)).map(it => {
-        const name = `${it[column('llm')]}-${it[column('part')]}`
+        const name = `${it[column('llm')]}-${it[column('mode')]}`
         return { name, expected: it[column('result')], code: read(`results/answers/${caseName(task)}/${name}.fs`) }
     })
 }
@@ -143,9 +143,9 @@ async function compare(programs) {
 const commands = {
     list: () => console.log(cases.map(caseName).join('\n')),
     prompts: () => {
-        for (const part of Object.keys(systems)) {
-            console.log(`# System prompt, ${part}\n\n${systems[part]}\n`)
-            for (const task of cases) console.log(`# ${caseName(task)}, ${part}\n\n${taskPrompt(task, part)}\n`)
+        for (const mode of Object.keys(systems)) {
+            console.log(`# System prompt, ${mode}\n\n${systems[mode]}\n`)
+            for (const task of cases) console.log(`# ${caseName(task)}, ${mode}\n\n${taskPrompt(task, mode)}\n`)
         }
     },
     test: () => compare(testCase),

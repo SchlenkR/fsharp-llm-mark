@@ -1,4 +1,4 @@
-task,llm,part,result,steps,tokens_written,tokens_reasoning,seconds,points
+task,llm,mode,result,steps,tokens_written,tokens_reasoning,seconds,points
 25-app-sheet,mistral-5-flash,knowledge,pass,1,6425,5538,99.2,3
 25-app-sheet,mistral-5-flash,practice,pass,4,2842,1769,96.9,3
 25-app-sheet,mistral-5-nano,knowledge,compile,1,6833,5807,46.3,3

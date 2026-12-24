@@ -25,7 +25,7 @@ function failure(log, offset) {
     return (message.slice(0, 4000) + (line > offset ? `\nTests.fs, line ${line - offset}` : '')).trim()
 }
 
-/** The file Solution.fs and the tools an LLM has in the Practice part. */
+/** The file Solution.fs and the tools an LLM has in the Practice mode. */
 export function workspace(image, dir) {
     const steps = []
     const state = { code: '', finished: false }

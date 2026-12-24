@@ -18,14 +18,14 @@ This repository contains what is needed to retrace the results: the tasks and te
 
 *Solved* means that the program compiles and passes all tests. *Code* is the average grade for the structure of the code, from 0 to 5 points, over all answers that contain code. An LLM that does not take part in the comparison assigned these grades, and no person has checked them.
 
-Every LLM answered every task once per part. Differences of one or two tasks can be chance.
+Every LLM answered every task once per mode. Differences of one or two tasks can be chance.
 
-## The two parts
+## The two modes
 
 - **Knowledge**: the LLM gets the task and writes one file. It has no documentation, no compiler and only one attempt.
 - **Practice**: the LLM also gets the documentation and some of the tests. It can write, build and test until it hands in its file.
 
-Both parts are judged by the same tests. In Knowledge the LLM sees none of them, in Practice only some.
+Both modes are judged by the same tests. In Knowledge the LLM sees none of them, in Practice only some.
 
 The tasks form four disciplines with six tasks each. The difficulty depends on the concepts a task requires.
 
@@ -78,7 +78,7 @@ The benchmark works with any server that has an OpenAI-compatible interface. Pra
 node bench.mjs run --url http://127.0.0.1:1234/v1 --model my-model
 ```
 
-At the end, the command prints the call that shows the report. `--cases 27,37` limits the run to some tasks, `--parts knowledge` to one part. If the server needs a key, put it into the environment variable `LLM_API_KEY`. New answers get no grade for their code.
+At the end, the command prints the call that shows the report. `--cases 27,37` limits the run to some tasks, `--modes knowledge` to one mode. If the server needs a key, put it into the environment variable `LLM_API_KEY`. New answers get no grade for their code.
 
 `--max-tokens` limits each reply of the LLM. In Practice, a task also ends after 2,000,000 tokens in total.
 

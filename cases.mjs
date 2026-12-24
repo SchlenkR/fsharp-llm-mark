@@ -28,9 +28,9 @@ export function documentation(number) {
     return read(`docs/${manuals[number] ?? manuals[discipline]}.md`)
 }
 
-export function taskPrompt(number, part) {
+export function taskPrompt(number, mode) {
     const dir = caseDir(number)
     const prompt = read(dir + '/prompt.md') + '\n\nContract.fs\n' + read(dir + '/Contract.fs')
-    return part === 'knowledge' ? prompt
+    return mode === 'knowledge' ? prompt
         : [prompt, 'Tests.fs\n' + visibleTests(dir), 'Reference documentation', documentation(number)].join('\n\n')
 }
