@@ -4,7 +4,7 @@
 
 | Column | Meaning |
 |---|---|
-| task, llm, part | The answer is in `answers/<task>/<llm>-<part>.fs` |
+| task, llm, mode | The answer is in `answers/<task>/<llm>-<mode>.fs` |
 | result | See below |
 | steps | Replies of the LLM. Always 1 in Knowledge |
 | tokens_written | All tokens the LLM produced, including reasoning |

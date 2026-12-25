@@ -3,12 +3,12 @@ import { read, visibleTests } from './judge.mjs'
 
 // Levels follow from the concepts a task needs, not from measured results.
 export const levels = {
-    core: { easy: ['27', '28'], medium: ['29', '30'], hard: ['31', '32'] },
-    libraries: { easy: ['33', '34'], medium: ['35', '36'], hard: ['37', '38'] },
-    builders: { easy: ['39', '40'], medium: ['41', '42'], hard: ['43', '44'] },
-    design: { easy: ['45', '46'], medium: ['26', '47'], hard: ['48', '25'] }
+    core: { easy: ['51', '52'], medium: ['53', '54'], hard: ['55', '56'] },
+    libraries: { easy: ['57', '58'], medium: ['59', '60'], hard: ['61', '62'] },
+    builders: { easy: ['63', '64'], medium: ['65', '66'], hard: ['67', '68'] },
+    design: { easy: ['69', '70'], medium: ['71', '72'], hard: ['73', '74'] }
 }
-const manuals = { 33: 'fshttp', 34: 'giraffe', 35: 'fsharp-data', 36: 'argu', 37: 'fparsec', 38: 'fscheck', core: 'fsharp', builders: 'builders', design: 'design' }
+const manuals = { 57: 'fshttp', 58: 'giraffe', 59: 'fsharp-data', 60: 'argu', 61: 'fparsec', 62: 'fscheck', core: 'fsharp', builders: 'builders', design: 'design' }
 
 const folders = new Map(readdirSync('cases', { withFileTypes: true }).filter(it => it.isDirectory()).map(it => [it.name.slice(0, 2), it.name]))
 export const allCases = Object.values(levels).flatMap(it => Object.values(it).flat())
@@ -16,7 +16,7 @@ for (const number of allCases) if (!folders.has(number)) throw Error('Missing fo
 
 export const caseName = number => folders.get(number)
 export const caseDir = number => 'cases/' + caseName(number)
-/** Accepts 37 and 37-lib-filter. */
+/** Accepts 61 and 61-lib-queries. */
 export function caseNumber(key) {
     const number = key.slice(0, 2)
     if (!allCases.includes(number) || ![number, caseName(number)].includes(key)) throw Error('Unknown case: ' + key)

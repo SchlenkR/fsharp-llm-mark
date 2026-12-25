@@ -65,7 +65,7 @@ Not used for points: formatting, rules marked "Pick one", rules for tests, and a
 
 ## Limits
 
-The points in `results/grades.json` were assigned on 23 December 2026 by an LLM that does not take part in the comparison. No person has checked them yet. Two graders can differ by one point. The answers to one task were graded together within each mode, first knowledge, later practice, with up to three graded answers as a reference. The answers of Hy4.1 flash were graded on 24 December in the same way. So LLMs can be compared well within a mode. Comparisons between the modes and between tasks are rough.
+The points in `results/grades.json` were assigned in December 2026 by an LLM that does not take part in the comparison. No person has checked them yet. Two graders can differ by one point. All answers to one task, from both modes, were graded together in shuffled order and without the name of the LLM. So the answers to one task can be compared well. Comparisons between tasks are rough.
 
 ## Background
 

@@ -1,3 +1,0 @@
-Implement a two-dimensional vector that keeps F# units of measure. Define a record Vector generic in its unit 'u with fields x and y, both float<'u>. Support adding two vectors of the same unit with +. Support vector * factor, where the vector is the left operand and factor is a float with any unit. The unit of the result is the product of both units. Implement length, returning the Euclidean length with the unit of the vector. Implement total, which adds up a list of vectors of one unit. The total of an empty list is the zero vector. Everything must work for any unit of measure. Do not define concrete units.
-
-Adding vectors of different units, or using a length in the wrong unit, must be a compile error.

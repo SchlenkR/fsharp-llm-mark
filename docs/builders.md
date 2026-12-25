@@ -579,7 +579,9 @@ type Total = { Sum: float; Count: int }
 type MeanBuilder(digits: int) =
     member _.Yield(value: float) = { Sum = value; Count = 1 }
     member _.Yield(value: int) = { Sum = float value; Count = 1 }
-    member _.YieldFrom(values: seq<float>) = { Sum = Seq.sum values; Count = Seq.length values }
+    member _.YieldFrom(values: seq<float>) =
+        let values = List.ofSeq values
+        { Sum = List.sum values; Count = values.Length }
     member _.Zero() = { Sum = 0.0; Count = 0 }
     member _.Combine(first, rest) = { Sum = first.Sum + rest.Sum; Count = first.Count + rest.Count }
     member _.Delay(body: unit -> Total) = body ()
@@ -804,7 +806,7 @@ o { for x in m do
 ```
 
 - `MaintainsVariableSpaceUsingBind` is for builders with `Bind` and `Return`, in which an operation stands between `let!` lines and changes the computation so far.
-- In a join the compiler makes the functions. The parentheses after `on` are required, and the relation must be `=` or one of the nullable operators such as `=?`. The last function builds the variable space, so `Join` must return `M<'c>` for a function `'a -> 'b -> 'c`. For a group join the second argument of this function is the group.
+- In a join the compiler makes the functions. The parentheses after `on` are required, and the relation must be `=` or one of the nullable operators such as `=?`. The last function builds the variable space, so `Join` must return `M<'c>` for a function `'a -> 'b -> 'c`. For a group join the second argument of this function is the group. A join that directly follows the first `for` receives the source of this `for` itself, not the result of `For`.
 - Setting `MaintainsVariableSpace` together with `MaintainsVariableSpaceUsingBind`, or two of the three `IsLike` options, is error FS3131.
 
 ### Overloads and optional arguments

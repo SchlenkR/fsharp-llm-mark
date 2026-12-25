@@ -966,24 +966,6 @@ let defaultRecord2 = { Field1 = 1; Field2 = 25 }
 let rr3 = { defaultRecord1 with Field2 = 42 }
 ```
 
-## Compose records with spreads
-
-To reuse fields across different models, F# 11 provides **type spreads** (`...SourceType`) and **expression spreads** (`...sourceValue`). They copy declarations or values without inheritance. See Record spread operators for examples; for a same-type update, use copy-and-update.
-
-## Record constructors
-
-To identify a record type directly at its construction site, use its all-fields constructor:
-
-> Note:
-> Record constructors are an F# 11.2 feature. In the .NET 11.0.100 SDK, enable `<LangVersion>preview</LangVersion>`. Record spreads don't require this setting.
-
-```fsharp
-type Person = { Name: string; Age: int }
-let person = Person(Name = "Ada", Age = 36)
-```
-
-Positional arguments follow field order; named arguments avoid that dependency. Representation accessibility still applies, and a same-named value takes precedence. Constructor patterns aren't supported.
-
 ## Creating Mutually Recursive Records
 
 Sometime when creating a record, you may want to have it depend on another type that you would like to define afterwards. This is a compile error unless you define the record types to be mutually recursive.
@@ -3072,7 +3054,7 @@ The first even value is at position 8.
 
 ### Arithmetic Operations on Lists
 
-Common arithmetic operations such as sum and average are built into the [List module](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-collections-listmodule.html). To work with [List.sum](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-collections-listmodule.html#sum), the list element type must support the `+` operator and have a zero value. All built-in arithmetic types satisfy these conditions. To work with [List.average](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-collections-listmodule.html#average), the element type must support division without a remainder, which excludes integral types but allows for floating point types. The [List.sumBy](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-collections-listmodule.html#sumBy) and [List.averageBy](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-collections-listmodule.html#averageBy) functions take a function as a parameter, and this function's results are used to calculate the values for the sum or average.
+Common arithmetic operations such as sum and average are built into the [List module](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-collections-listmodule.html). To work with [List.sum](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-collections-listmodule.html#sum), the list element type must support the `+` operator and have a zero value. A type of your own provides the zero value as a static property `Zero`. All built-in arithmetic types satisfy these conditions. To work with [List.average](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-collections-listmodule.html#average), the element type must support division without a remainder, which excludes integral types but allows for floating point types. The [List.sumBy](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-collections-listmodule.html#sumBy) and [List.averageBy](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-collections-listmodule.html#averageBy) functions take a function as a parameter, and this function's results are used to calculate the values for the sum or average.
 
 The following code demonstrates the use of `List.sum`, `List.sumBy`, and `List.average`.
 

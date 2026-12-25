@@ -1,0 +1,45 @@
+module Solution
+
+open Given
+
+type Desk =
+    private
+    | Desk of Map<Camera, Person option>
+
+module Desk =
+    let empty : Desk = Desk Map.empty
+
+    let decide (command: Command) (desk: Desk) : Result<Event list, Rejection> =
+        let (Desk cameras) = desk
+
+        match command with
+        | Register camera ->
+            match Map.tryFind camera cameras with
+            | Some _ -> Error AlreadyRegistered
+            | None -> Ok [ Registered camera ]
+        | Lend (camera, person) ->
+            match Map.tryFind camera cameras with
+            | None -> Error UnknownCamera
+            | Some None -> Ok [ Lent (camera, person) ]
+            | Some (Some borrower) -> Error (LentTo borrower)
+        | Return (camera, person) ->
+            match Map.tryFind camera cameras with
+            | None -> Error UnknownCamera
+            | Some None -> Error NotLent
+            | Some (Some borrower) when borrower = person -> Ok [ Returned camera ]
+            | Some (Some borrower) -> Error (LentTo borrower)
+        | HandOver (camera, from, recipient) ->
+            match Map.tryFind camera cameras with
+            | None -> Error UnknownCamera
+            | Some None -> Error NotLent
+            | Some (Some borrower) when borrower = from ->
+                Ok [ Returned camera; Lent (camera, recipient) ]
+            | Some (Some borrower) -> Error (LentTo borrower)
+
+    let evolve (desk: Desk) (event: Event) : Desk =
+        let (Desk cameras) = desk
+
+        match event with
+        | Registered camera -> Desk (Map.add camera None cameras)
+        | Lent (camera, person) -> Desk (Map.add camera (Some person) cameras)
+        | Returned camera -> Desk (Map.add camera None cameras)

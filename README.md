@@ -8,13 +8,13 @@ This repository contains what is needed to retrace the results: the tasks and te
 
 | LLM | Knowledge, solved | Knowledge, code | Practice, solved | Practice, code |
 |---|---:|---:|---:|---:|
-| DeepSeek V4.1 Flash 1214 | 14 of 24 | 2.8 | 23 of 24 | 3.2 |
-| Mistral 5 Flash | 12 of 24 | 3.1 | 22 of 24 | 3.7 |
-| Hy4.1 flash | 7 of 24 | 2.3 | 21 of 24 | 2.8 |
-| Mistral 5 Nano | 3 of 24 | 3.0 | 20 of 24 | 3.3 |
-| Muse Glimmer 1.5 | 2 of 24 | 2.7 | 21 of 24 | 3.1 |
-| Qwen4 35B A3B | 2 of 24 | 2.8 | 19 of 24 | 3.0 |
-| GLM 5.3 Flash | 2 of 24 | 2.7 | 16 of 24 | 3.0 |
+| Mistral 5 Flash | 15 of 24 | 3.0 | 23 of 24 | 3.4 |
+| DeepSeek V4.1 Flash 1214 | 11 of 24 | 2.9 | 24 of 24 | 3.2 |
+| Hy4.1 flash | 12 of 24 | 2.4 | 21 of 24 | 2.8 |
+| Mistral 5 Nano | 9 of 24 | 2.6 | 21 of 24 | 3.0 |
+| GLM 5.3 Flash | 7 of 24 | 3.3 | 22 of 24 | 3.7 |
+| Muse Glimmer 1.5 | 6 of 24 | 2.7 | 23 of 24 | 2.7 |
+| Qwen4 35B A3B | 4 of 24 | 2.7 | 20 of 24 | 3.1 |
 
 *Solved* means that the program compiles and passes all tests. *Code* is the average grade for the structure of the code, from 0 to 5 points, over all answers that contain code. An LLM that does not take part in the comparison assigned these grades, and no person has checked them.
 
@@ -31,10 +31,10 @@ The tasks form four disciplines with six tasks each. The difficulty depends on t
 
 | Discipline | Easy | Medium | Hard |
 |---|---|---|---|
-| Writing F# | 27, 28 | 29, 30 | 31, 32 |
-| Using libraries | 33, 34 | 35, 36 | 37, 38 |
-| Building computation expressions | 39, 40 | 41, 42 | 43, 44 |
-| Designing programs | 45, 46 | 26, 47 | 48, 25 |
+| Writing F# | 51, 52 | 53, 54 | 55, 56 |
+| Using libraries | 57, 58 | 59, 60 | 61, 62 |
+| Building computation expressions | 63, 64 | 65, 66 | 67, 68 |
+| Designing programs | 69, 70 | 71, 72 | 73, 74 |
 
 ## The files
 
@@ -48,7 +48,7 @@ The tasks form four disciplines with six tasks each. The difficulty depends on t
 
 `probes` and `extended` exist in a few tasks. A probe is code that breaks a rule and must not compile. A file in `extended` adds a case to a type, and the compiler has to report every place that does not handle it.
 
-Task numbers start at 25.
+Task numbers start at 51.
 
 ## Retracing the results
 
@@ -64,11 +64,11 @@ docker build -t fsharp-llm-mark compiler
 Check the published answers again and compare them with the published results:
 
 ```shell
-node bench.mjs check --cases 37
+node bench.mjs check --cases 61
 node bench.mjs check --jobs 4
 ```
 
-The first command checks one task, the second one all 336 answers. `node bench.mjs prompts --cases 37` prints exactly what an LLM gets, and `node bench.mjs test` checks the reference solutions and the deliberately wrong ones.
+The first command checks one task, the second one all 336 answers. `node bench.mjs prompts --cases 61` prints exactly what an LLM gets, and `node bench.mjs test` checks the reference solutions and the deliberately wrong ones.
 
 ## Testing another LLM
 
@@ -78,19 +78,23 @@ The benchmark works with any server that has an OpenAI-compatible interface. Pra
 node bench.mjs run --url http://127.0.0.1:1234/v1 --model my-model
 ```
 
-At the end, the command prints the call that shows the report. `--cases 27,37` limits the run to some tasks, `--modes knowledge` to one mode. If the server needs a key, put it into the environment variable `LLM_API_KEY`. New answers get no grade for their code.
+At the end, the command prints the call that shows the report. `--cases 51,61` limits the run to some tasks, `--modes knowledge` to one mode. If the server needs a key, put it into the environment variable `LLM_API_KEY`. New answers get no grade for their code.
 
 `--max-tokens` limits each reply of the LLM. In Practice, a task also ends after 2,000,000 tokens in total.
 
-The published answers were generated on 22, 23 and 24 December 2026 with temperature 0, `--effort low` and `--max-tokens 393216`. For Hy4.1 flash, at most 131,072 tokens per reply were available. Without these options, the server decides about the effort and a reply is limited to 65,536 tokens. [RAgents](https://www.npmjs.com/package/@schlenkr/ragents) sends the requests and runs the tools the LLM calls, version 0.1.94 for the published answers and version 0.1.132 for new ones. The `overrides` in `package.json` replace a dependency with a version without known vulnerabilities.
+The published answers were generated on 25 December 2026 with temperature 0 and `--max-tokens 393216`. Each LLM ran at the highest thinking level it offers: `--effort max` for Mistral 5 Flash, Mistral 5 Nano, DeepSeek V4.1 Flash 1214 and GLM 5.3 Flash, `--effort high` for Hy4.1 flash, `--effort xhigh` for Muse Glimmer 1.5 and Qwen4 35B A3B. For Hy4.1 flash, at most 131,072 tokens per reply were available. Without these options, the server decides about the effort and a reply is limited to 65,536 tokens. The website also compares these results with a second run at a low level. Those answers are not part of this repository. [RAgents](https://www.npmjs.com/package/@schlenkr/ragents) 0.1.132 sends the requests and runs the tools the LLM calls. The `overrides` in `package.json` replace a dependency with a version without known vulnerabilities.
+
+## How to read this benchmark
+
+The benchmark is a spare-time project and makes no scientific claim. This applies to the tasks, the method and the results. AI was heavily involved: in designing the tasks and tests, in grading the code and in evaluating the results. The benchmark should therefore be read as a guide.
 
 ## Limits
 
 - Even at temperature 0, an LLM can answer differently in a second run.
 - The published answers do not come from the quantized builds that the website lists for home computers. Such a build can do worse. Which build gave the published answers is not known.
-- Some tasks, for example 31, 32, 41 and 48, depend on timing. On a heavily loaded computer, correct code can fail there.
+- Some tasks, for example 55, 56, 65 and 68, depend on timing. On a heavily loaded computer, correct code can fail there.
 - LLMs can learn from published tasks. Results of LLMs that were trained after December 2026 are less meaningful.
-- The author of the benchmark also develops RAgents, FsHttp (task 33) and the [F# rules](grading/README.md#f-rules) used for the grades.
+- The author of the benchmark also develops RAgents, FsHttp (task 57) and the [F# rules](grading/README.md#f-rules) used for the grades.
 
 ## License
 

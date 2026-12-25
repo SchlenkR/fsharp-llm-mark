@@ -9,14 +9,14 @@ import { workspace } from './workspace.mjs'
 const help = `node bench.mjs <command>
 
 list                          all tasks
-prompts [--cases 27,37]       the prompts of both modes
+prompts [--cases 51,61]       the prompts of both modes
 test    [--cases ...]         check the reference solutions and the deliberately wrong ones
 check   [--cases ...]         check the recorded answers again and compare with results/results.csv
 run --url URL --model NAME    run the benchmark against an OpenAI-compatible server
 report runs/RUN               solved tasks, steps, tokens and time
 
-Options of run:   --cases 27,37   --modes knowledge,practice   --repeat 1   --jobs 1
-                  --effort low|medium|high   --max-tokens 65536
+Options of run:   --cases 51,61   --modes knowledge,practice   --repeat 1   --jobs 1
+                  --effort low|medium|high|xhigh|max   --max-tokens 65536
 Options of test and check:   --jobs 1
 The environment variable LLM_API_KEY holds the key if the server needs one.`
 
@@ -73,7 +73,7 @@ async function run() {
     const modes = values.modes.split(',')
     if (modes.some(it => !systems[it])) throw Error('Use --modes knowledge,practice or one of them')
     if (!values.url || !values.model) throw Error('Supply --url and --model')
-    if (values.effort && !['low', 'medium', 'high'].includes(values.effort)) throw Error('Use --effort low, medium or high')
+    if (values.effort && !['low', 'medium', 'high', 'xhigh', 'max'].includes(values.effort)) throw Error('Use --effort low, medium, high, xhigh or max')
     const settings = { url: values.url, effort: values.effort, maxTokens: number('max-tokens', 393216) }
     const { generate, version } = await connect({ ...settings, apiKey: process.env.LLM_API_KEY })
     const image = await imageId()
