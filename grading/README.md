@@ -1,8 +1,8 @@
 # Criteria for good F# code
 
-An LLM or a person who follows this page should be able to repeat or check every grade in `results/grades.json`.
+An LLM or a person who follows this page should be able to repeat or check every score in `results/grades.json`.
 
-## What is graded
+## What is scored
 
 Only the code: its structure, its types and how well it reads. Whether an answer compiles and returns the right results is measured by the compiler and the test program and shown separately. An answer that fails can be well built, and one that passes can be a mess.
 
@@ -29,7 +29,7 @@ Size matters. A three-line function needs no types of its own, and nobody loses 
 
 They apply to all tasks and matter most in the discipline "Program design", where the LLM chooses types and structure itself.
 
-| Criterion | Question for the grader | Typical violation |
+| Criterion | Question for the evaluator | Typical violation |
 | --- | --- | --- |
 | Appropriate complexity | Is the program no more complex than the problem requires? | A class, builder or extra layer that a function would replace |
 | Checked by the compiler | Do the types exclude states that must not exist? | Status as text, flags or optional fields that can contradict each other |
@@ -47,12 +47,12 @@ Local mutation is fine when it stays inside the function and the task gives a re
 
 The disciplines "Computation expressions" and "Program design" look at different difficulties.
 
-- A computation expression is **complicated**: few parts, each hard to understand. The compiler turns every line of the block into a method call, and the types of these methods have to fit together. The grader asks whether the builder has exactly the methods it needs, whether evaluation happens when it should, and whether the plain functions can be told apart from the builder.
-- A small program is **complex**: each part is trivial, the interplay is what matters. A problem brings its own, essential complexity. Everything the solution adds to it is accidental. The grader asks how much was added.
+- A computation expression is **complicated**: few parts, each hard to understand. The compiler turns every line of the block into a method call, and the types of these methods have to fit together. The evaluator asks whether the builder has exactly the methods it needs, whether evaluation happens when it should, and whether the plain functions can be told apart from the builder.
+- A small program is **complex**: each part is trivial, the interplay is what matters. A problem brings its own, essential complexity. Everything the solution adds to it is accidental. The evaluator asks how much was added.
 
 ## F# rules
 
-Idiomatic F# means the public rules in [RAgents.fsharpCodingRules](https://github.com/SchlenkR/RAgents.fsharpCodingRules). The grader reads the [index](https://github.com/SchlenkR/RAgents.fsharpCodingRules/blob/main/RULES.md) and opens a rule file when in doubt. These rules matter most for tasks of this size:
+Idiomatic F# means the public rules in [RAgents.fsharpCodingRules](https://github.com/SchlenkR/RAgents.fsharpCodingRules). The evaluator reads the [index](https://github.com/SchlenkR/RAgents.fsharpCodingRules/blob/main/RULES.md) and opens a rule file when in doubt. These rules matter most for tasks of this size:
 
 - Types: make illegal states unrepresentable, name the cases instead of using bool or `Choice`, use option for missing values, use F# collections in domain types and signatures.
 - Functions: distinguish domain cases with match, spell out every case of your own unions, confine mutation to the block that builds a value, prefer simple reductions over compound folds, build lists without appending, transform options with combinators.
@@ -65,7 +65,7 @@ Not used for points: formatting, rules marked "Pick one", rules for tests, and a
 
 ## Limits
 
-The points in `results/grades.json` were assigned in December 2026 by an LLM that does not take part in the comparison. No person has checked them yet. Two graders can differ by one point. All answers to one task, from both modes, were graded together in shuffled order and without the name of the LLM. So the answers to one task can be compared well. Comparisons between tasks are rough.
+The points in `results/grades.json` were assigned in December 2026 by an LLM that does not take part in the comparison. No person has checked them yet. Two evaluators can differ by one point. All answers to one task, from both modes, were scored together in shuffled order and without the name of the LLM. So the answers to one task can be compared well. Comparisons between tasks are rough.
 
 ## Background
 

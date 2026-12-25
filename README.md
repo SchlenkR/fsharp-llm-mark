@@ -16,7 +16,7 @@ This repository contains what is needed to retrace the results: the tasks and te
 | Muse Glimmer 1.5 | 6 of 24 | 2.7 | 23 of 24 | 2.7 |
 | Qwen4 35B A3B | 4 of 24 | 2.7 | 20 of 24 | 3.1 |
 
-*Solved* means that the program compiles and passes all tests. *Code* is the average grade for the structure of the code, from 0 to 5 points, over all answers that contain code. An LLM that does not take part in the comparison assigned these grades, and no person has checked them.
+*Solved* means that the program compiles and passes all tests. *Code* is the average score for the structure of the code, from 0 to 5 points, over all answers that contain code. An LLM that does not take part in the comparison assigned these scores, and no person has checked them.
 
 Every LLM answered every task once per mode. Differences of one or two tasks can be chance.
 
@@ -26,6 +26,18 @@ Every LLM answered every task once per mode. Differences of one or two tasks can
 - **Practice**: the LLM also gets the documentation and some of the tests. It can write, build and test until it hands in its file.
 
 Both modes are judged by the same tests. In Knowledge the LLM sees none of them, in Practice only some.
+
+In Practice, the LLM has exactly five tools, and all of them work on the same file:
+
+| Tool | Function |
+|---|---|
+| `write` | replaces the whole content of `Solution.fs` |
+| `edit` | replaces one passage, which has to occur exactly once |
+| `build` | compiles the file and returns the messages of the F# compiler |
+| `test` | runs the visible tests and reports the first failure |
+| `finish` | hands in the file and ends the task |
+
+[RAgents](https://github.com/SchlenkR/RAgents) only sends the requests and runs these tools. Its other tools, such as shell and web search, are not available.
 
 The tasks form four disciplines with six tasks each. The difficulty depends on the concepts a task requires.
 
@@ -43,8 +55,8 @@ The tasks form four disciplines with six tasks each. The difficulty depends on t
 | [cases](cases) | One folder per task: `prompt.md`, `Contract.fs` (code that has to compile against the answer), `tests.fs`, `reference.fs` (a correct solution). `Given.fs` holds code the LLM gets. `variants` holds other correct solutions and deliberately wrong ones that check the tests themselves |
 | [docs](docs) | The documentation that is part of the prompt in Practice |
 | [compiler](compiler) | The container that compiles and tests an answer, without network access |
-| [results](results) | `results.csv`, all answers as F# files, and the grades with reasons |
-| [grading](grading) | The criteria for the grades |
+| [results](results) | `results.csv`, all answers as F# files, and the scores with reasons |
+| [grading](grading) | The criteria for the scores |
 
 `probes` and `extended` exist in a few tasks. A probe is code that breaks a rule and must not compile. A file in `extended` adds a case to a type, and the compiler has to report every place that does not handle it.
 
@@ -78,7 +90,7 @@ The benchmark works with any server that has an OpenAI-compatible interface. Pra
 node bench.mjs run --url http://127.0.0.1:1234/v1 --model my-model
 ```
 
-At the end, the command prints the call that shows the report. `--cases 51,61` limits the run to some tasks, `--modes knowledge` to one mode. If the server needs a key, put it into the environment variable `LLM_API_KEY`. New answers get no grade for their code.
+At the end, the command prints the call that shows the report. `--cases 51,61` limits the run to some tasks, `--modes knowledge` to one mode. If the server needs a key, put it into the environment variable `LLM_API_KEY`. New answers get no score for their code.
 
 `--max-tokens` limits each reply of the LLM. In Practice, a task also ends after 2,000,000 tokens in total.
 
@@ -86,7 +98,7 @@ The published answers were generated on 25 December 2026 with temperature 0 and 
 
 ## How to read this benchmark
 
-The benchmark is a spare-time project and makes no scientific claim. This applies to the tasks, the method and the results. AI was heavily involved: in designing the tasks and tests, in grading the code and in evaluating the results. The benchmark should therefore be read as a guide.
+The benchmark is a side project with no scientific claim and no peer review. It was made by one person alone. LLMs were heavily involved: in designing the tasks and tests, in scoring the code and in analyzing the results. The benchmark should therefore be read as a guide.
 
 ## Limits
 
@@ -94,7 +106,7 @@ The benchmark is a spare-time project and makes no scientific claim. This applie
 - The published answers do not come from the quantized builds that the website lists for home computers. Such a build can do worse. Which build gave the published answers is not known.
 - Some tasks, for example 55, 56, 65 and 68, depend on timing. On a heavily loaded computer, correct code can fail there.
 - LLMs can learn from published tasks. Results of LLMs that were trained after December 2026 are less meaningful.
-- The author of the benchmark also develops RAgents, FsHttp (task 57) and the [F# rules](grading/README.md#f-rules) used for the grades.
+- The author of the benchmark also develops RAgents, FsHttp (task 57) and the [F# rules](grading/README.md#f-rules) used for the scores.
 
 ## License
 
